@@ -88,7 +88,6 @@ Live public repo, star, follower, and language numbers refresh in the telemetry 
 - [Privacy-Guardian](https://github.com/sunilkbishnoi/Privacy-Guardian) — Kotlin Android privacy app
 - [site-privacy-guard](https://github.com/sunilkbishnoi/site-privacy-guard) — [extension.sunilbishnoi.in](https://extension.sunilbishnoi.in/)
 - [thm-activity-planner](https://github.com/sunilkbishnoi/thm-activity-planner) — [live planner](https://sunilkbishnoi.github.io/thm-activity-planner/)
-- [secure-file-sharing](https://github.com/sunilkbishnoi/secure-file-sharing)
 - [cryptochain](https://github.com/sunilkbishnoi/cryptochain)
 
 **Full-Stack, Web &amp; Infra** — 19 Vercel deployments with a Supabase Postgres backend
