@@ -1,7 +1,16 @@
 <p align="center">
   <a href="https://resume.sunilbishnoi.in/">
-    <img src="./assets/hero.svg" width="100%" alt="Sunil Bishnoi operator console: cybersecurity and infrastructure, Network Data Center and IAM at IndianOil Gujarat Refinery, formerly cybersecurity intern at iSecurify, based in Vadodara, India." />
+    <img src="./assets/hero.svg" width="100%" alt="Sunil Bishnoi liquid-glass hero with portrait: cybersecurity and infrastructure, Network Data Center and IAM at IndianOil Gujarat Refinery, formerly cybersecurity intern at iSecurify, based in Vadodara, India." />
   </a>
+</p>
+
+<p align="center">
+  <a href="https://resume.sunilbishnoi.in/"><img src="./assets/btn-resume.svg" height="42" alt="Open Sunil Bishnoi resume" /></a>
+  <a href="https://sunilbishnoi.in"><img src="./assets/btn-portfolio.svg" height="42" alt="Open Sunil Bishnoi portfolio" /></a>
+  <a href="https://www.linkedin.com/in/sunilkumarbishnoi"><img src="./assets/btn-linkedin.svg" height="42" alt="Open Sunil Bishnoi LinkedIn" /></a>
+  <a href="https://tryhackme.com/p/sunilbishnoi"><img src="./assets/btn-tryhackme.svg" height="42" alt="Open Sunil Bishnoi TryHackMe profile" /></a>
+  <a href="https://x.com/_sunilbishnoi_"><img src="./assets/btn-x.svg" height="42" alt="Open Sunil Bishnoi on X" /></a>
+  <a href="mailto:contact@sunilbishnoi.in"><img src="./assets/btn-email.svg" height="42" alt="Email Sunil Bishnoi" /></a>
 </p>
 
 <img src="./assets/domains.svg" width="100%" alt="Four operational domains: Defend with SIEM and incident response, Attack with VAPT, Automate with Python Bash and TypeScript, and Research with a home SOC lab." />

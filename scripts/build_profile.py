@@ -6,8 +6,8 @@ Python 3 standard library only. Run from the repository root:
     python3 scripts/build_profile.py
 
 Uses GITHUB_TOKEN when set. Falls back to the last verified snapshot if the
-GitHub API is offline or rate-limited. The portrait is embedded from
-assets/avatar.jpg so GitHub's image proxy never needs an external URL.
+GitHub API is offline or rate-limited. Portrait and subset fonts are embedded
+so GitHub's image proxy never needs an external URL.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+FONTS = Path(__file__).resolve().parent / "fonts"
 USERNAME = "sunilkbishnoi"
 AVATAR_URL = "https://avatars.githubusercontent.com/u/151768792?v=4"
 AVATAR_PATH = ASSETS / "avatar.jpg"
@@ -51,35 +52,40 @@ FALLBACK = {
     "source": "fallback snapshot",
 }
 
-BG = "#05070d"
-INK = "#f4f7fb"
-MUTED = "#b7c2d4"
-DIM = "#8b97ab"
-EMERALD = "#10b981"
+BG = "#04060c"
+GLASS = "#0b1120"
+INK = "#f7fbff"
+MUTED = "#c5d0e0"
+DIM = "#8ea0b8"
+EMERALD = "#00f5d4"
 CYAN = "#38bdf8"
-INDIGO = "#6366f1"
+AQUA = "#22d3ee"
+INDIGO = "#818cf8"
 AMBER = "#f59e0b"
-ICE = "#e8f4ff"
-
-FONT_SANS = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_SERIF = "Georgia, 'Times New Roman', Times, serif"
-FONT_MONO = "ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace"
 
 LANG_COLORS = {
     "JavaScript": AMBER,
     "TypeScript": CYAN,
     "HTML": EMERALD,
-    "CSS": "#7dd3fc",
+    "CSS": AQUA,
     "Python": "#34d399",
-    "Kotlin": "#a78bfa",
+    "Kotlin": INDIGO,
     "Other": DIM,
 }
 
 AVATAR_B64 = ""
+FONT_CSS = ""
+CLIP_SEQ = 0
 
 
 def xml(text: object) -> str:
     return escape(str(text), quote=True)
+
+
+def next_id(prefix: str) -> str:
+    global CLIP_SEQ
+    CLIP_SEQ += 1
+    return f"{prefix}{CLIP_SEQ}"
 
 
 def ist_now() -> datetime:
@@ -234,38 +240,46 @@ def ensure_avatar() -> str:
     return base64.b64encode(data).decode("ascii")
 
 
+def load_font_css() -> str:
+    faces = [
+        ("SBSans", FONTS / "inter-regular.ttf", 400),
+        ("SBSans", FONTS / "inter-bold.ttf", 700),
+        ("SBMono", FONTS / "jetbrains-regular.ttf", 400),
+    ]
+    chunks = []
+    for family, path, weight in faces:
+        if not path.exists():
+            raise SystemExit(f"Missing embedded font: {path}")
+        payload = base64.b64encode(path.read_bytes()).decode("ascii")
+        chunks.append(
+            "@font-face{"
+            f"font-family:{family};font-weight:{weight};font-style:normal;"
+            f"src:url(data:font/ttf;base64,{payload}) format('truetype');"
+            "}"
+        )
+    return "".join(chunks)
+
+
 def shared_css() -> str:
     return """
-      .sans { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
-      .mono { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; }
-      .pulse { animation: pulse 2.2s ease-in-out infinite; }
-      .orb-a { animation: driftA 16s ease-in-out infinite; }
-      .orb-b { animation: driftB 19s ease-in-out infinite; }
-      .orb-c { animation: driftC 22s ease-in-out infinite; }
-      .shimmer { animation: shimmer 7.5s ease-in-out infinite; }
-      @keyframes pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.35; }
-      }
-      @keyframes driftA {
-        0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(36px, 18px); }
-      }
-      @keyframes driftB {
-        0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(-28px, 22px); }
-      }
-      @keyframes driftC {
-        0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(22px, -26px); }
-      }
-      @keyframes shimmer {
-        0% { transform: translateX(-420px); opacity: 0; }
-        18% { opacity: 0.55; }
-        55% { transform: translateX(980px); opacity: 0.2; }
-        100% { transform: translateX(1280px); opacity: 0; }
-      }
+      .sans { font-family: SBSans, Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: SBMono, ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+      .pulse { animation: pulse 2s ease-in-out infinite; }
+      .orb-a { animation: driftA 14s ease-in-out infinite; }
+      .orb-b { animation: driftB 17s ease-in-out infinite; }
+      .orb-c { animation: driftC 19s ease-in-out infinite; }
+      .scan { animation: scan 3.6s ease-in-out infinite; }
+      .wave { animation: wave 2.8s linear infinite; }
+      .shimmer { animation: shimmer 4.8s linear infinite; }
+      .blink { animation: blink 1s steps(2, end) infinite; }
+      @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.28} }
+      @keyframes driftA { 0%,100%{transform:translate(0,0)} 50%{transform:translate(42px,16px)} }
+      @keyframes driftB { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-34px,24px)} }
+      @keyframes driftC { 0%,100%{transform:translate(0,0)} 50%{transform:translate(26px,-22px)} }
+      @keyframes scan { 0%,100%{opacity:.35; transform:translateX(0)} 50%{opacity:1; transform:translateX(18px)} }
+      @keyframes wave { from{stroke-dashoffset:0} to{stroke-dashoffset:-240} }
+      @keyframes shimmer { from{transform:translateX(-180px)} to{transform:translateX(760px)} }
+      @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
     """
 
 
@@ -273,32 +287,35 @@ def glass_defs(width: int, height: int) -> str:
     return f"""
     <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="28%" stop-color="#38bdf8" stop-opacity="0.28"/>
-      <stop offset="68%" stop-color="#10b981" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="22%" stop-color="#38bdf8" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#818cf8" stop-opacity="0.18"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.38"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
-      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.06"/>
+    <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="glassTint" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#0b1220" stop-opacity="0.28"/>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f5d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
     </linearGradient>
-    <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="titleGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#00f5d4"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="barShine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <filter id="aurora" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="46"/>
+    <filter id="aurora" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="26"/>
     </filter>
-    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.38"/>
-    </filter>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="18"/>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
     </filter>
     <clipPath id="frame">
       <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="28"/>
@@ -316,134 +333,178 @@ def wrap_svg(width: int, height: int, title: str, desc: str, body: str, extra_de
     {extra_defs}
   </defs>
   <style>
+    {FONT_CSS}
     {shared_css()}
   </style>
   <rect width="{width}" height="{height}" rx="28" fill="{BG}"/>
   <g clip-path="url(#frame)">
     <g filter="url(#aurora)">
-      <circle class="orb-a" cx="160" cy="70" r="170" fill="{CYAN}" opacity="0.34"/>
-      <circle class="orb-b" cx="1040" cy="90" r="190" fill="{INDIGO}" opacity="0.30"/>
-      <circle class="orb-c" cx="620" cy="{height - 20}" r="210" fill="{EMERALD}" opacity="0.22"/>
-      <circle class="orb-a" cx="900" cy="{height * 0.55:.0f}" r="120" fill="{ICE}" opacity="0.10"/>
+      <ellipse class="orb-a" cx="90" cy="40" rx="210" ry="120" fill="{EMERALD}" opacity="0.55"/>
+      <ellipse class="orb-b" cx="1120" cy="70" rx="230" ry="140" fill="{INDIGO}" opacity="0.50"/>
+      <ellipse class="orb-c" cx="640" cy="{height + 10}" rx="280" ry="130" fill="{CYAN}" opacity="0.42"/>
+      <ellipse class="orb-a" cx="980" cy="{height * 0.62:.0f}" rx="160" ry="90" fill="{AQUA}" opacity="0.38"/>
     </g>
     {body}
-    <rect class="shimmer" x="0" y="0" width="180" height="{height}" fill="url(#shimmerGrad)"/>
   </g>
-  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="28" fill="none" stroke="url(#rim)" stroke-width="1.4"/>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="28" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
 </svg>
 """
 
 
 def glass_panel(x: float, y: float, w: float, h: float, rx: float = 18) -> str:
-    return f"""
-      <g filter="url(#lift)">
-        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="rgba(255,255,255,0.07)"/>
-        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#glassTint)"/>
-        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#sheen)"/>
-        <rect x="{x + 0.6}" y="{y + 0.6}" width="{w - 1.2}" height="{h - 1.2}" rx="{rx}" fill="none" stroke="url(#rim)" stroke-width="1.15"/>
-      </g>
-    """
-
-
-def status_pill(x: int, y: int, label: str, color: str = EMERALD) -> str:
-    width = 28 + len(label) * 7.6
-    return f"""
-      <g transform="translate({x},{y})">
-        <rect width="{width:.0f}" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
-        <circle class="pulse" cx="15" cy="15" r="4.2" fill="{color}"/>
-        <text class="sans" x="26" y="20" fill="{INK}" font-size="12" font-weight="600">{xml(label)}</text>
-      </g>
-    """
-
-
-def pill(x: float, y: float, label: str) -> str:
-    width = 22 + len(label) * 7.35
-    return f"""
-      <g transform="translate({x:.1f},{y:.1f})">
-        <rect width="{width:.1f}" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
-        <text class="sans" x="12" y="20" fill="{INK}" font-size="13">{xml(label)}</text>
-      </g>
-    """
-
-
-def portrait(x: float, y: float, size: float, clip_id: str, radius: float) -> str:
-    href = f"data:image/jpeg;base64,{AVATAR_B64}"
+    clip = next_id("glass")
+    sheen_h = max(16.0, h * 0.15)
     return f"""
       <g>
-        <rect x="{x - 10}" y="{y - 10}" width="{size + 20}" height="{size + 20}" rx="{radius + 8}" fill="{CYAN}" opacity="0.18" filter="url(#glow)"/>
-        {glass_panel(x - 8, y - 8, size + 16, size + 16, radius + 6)}
-        <image href="{href}" xlink:href="{href}" x="{x}" y="{y}" width="{size}" height="{size}" clip-path="url(#{clip_id})" preserveAspectRatio="xMidYMid slice"/>
-        <rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{radius}" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
-        <path d="M{x + 18} {y + 10} C {x + size * 0.42} {y + 4}, {x + size * 0.62} {y + 8}, {x + size - 22} {y + 18}" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
+        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{GLASS}" fill-opacity="0.68"/>
+        <clipPath id="{clip}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}"/></clipPath>
+        <g clip-path="url(#{clip})">
+          <rect x="{x}" y="{y}" width="{w}" height="{sheen_h:.1f}" fill="url(#topSheen)"/>
+        </g>
+        <rect x="{x + 0.6}" y="{y + 0.6}" width="{w - 1.2}" height="{h - 1.2}" rx="{rx}" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
+        <rect x="{x + 2.4}" y="{y + 2.4}" width="{w - 4.8}" height="{h - 4.8}" rx="{max(rx - 2, 8)}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      </g>
+    """
+
+
+def pill(x: float, y: float, label: str, accent: str | None = None, glow: bool = False) -> str:
+    width = 22 + len(label) * 7.15
+    delay = "animation-delay:.2s" if glow else ""
+    stroke = accent or "rgba(255,255,255,0.16)"
+    return f"""
+      <g transform="translate({x:.1f},{y:.1f})" class="{'scan' if glow else ''}" style="{delay}">
+        <rect width="{width:.1f}" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="{stroke}" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="{INK}" font-size="12.5">{xml(label)}</text>
+      </g>
+    """
+
+
+def icon_badge(x: float, y: float, color: str, kind: str) -> str:
+    glyphs = {
+        "shield": '<path d="M12 3.2 19 6v5.1c0 4.3-2.9 7.3-7 8.7-4.1-1.4-7-4.4-7-8.7V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+        "target": '<circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2.8v3.1M12 18.1v3.1M2.8 12h3.1M18.1 12h3.1" stroke="currentColor" stroke-width="1.7"/>',
+        "bolt": '<path d="M13.2 2.8 6.4 13.1h5.1L10.6 21.2l7.2-11.1h-5.2L13.2 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+        "radar": '<circle cx="12" cy="12" r="7.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 12 18.2 7.4" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+        "terminal": '<rect x="3.4" y="5" width="17.2" height="14" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7 10 2.6 2.2L7 14.4M12.2 14.6h4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+        "wave": '<path d="M3 12c2.2-4.4 4.2-4.4 6.4 0s4.2 4.4 6.4 0 4.2-4.4 6.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    }
+    return f"""
+      <g transform="translate({x},{y})" color="{color}">
+        <rect width="36" height="36" rx="12" fill="#0b1120" fill-opacity="0.82" stroke="{color}" stroke-opacity="0.55"/>
+        <g transform="translate(6,6)">{glyphs[kind]}</g>
+      </g>
+    """
+
+
+def portrait(cx: float, cy: float, radius: float, clip_id: str) -> str:
+    href = f"data:image/jpeg;base64,{AVATAR_B64}"
+    size = radius * 2
+    return f"""
+      <g>
+        <circle cx="{cx}" cy="{cy}" r="{radius + 16}" fill="{CYAN}" opacity="0.16" filter="url(#softGlow)"/>
+        <g transform="translate({cx},{cy})">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/>
+            <circle r="{radius + 10}" fill="none" stroke="url(#prism)" stroke-width="2.6" stroke-dasharray="42 16" opacity="0.95"/>
+          </g>
+        </g>
+        <circle cx="{cx}" cy="{cy}" r="{radius + 4}" fill="#0b1120" fill-opacity="0.55" stroke="url(#rim)" stroke-width="1.25"/>
+        <image href="{href}" xlink:href="{href}" x="{cx - radius}" y="{cy - radius}" width="{size}" height="{size}" clip-path="url(#{clip_id})" preserveAspectRatio="xMidYMid slice"/>
+        <circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.1"/>
       </g>
     """
 
 
 def hero_svg() -> str:
-    width, height = 1200, 548
+    width, height = 1200, 612
     extra = """
     <clipPath id="heroAvatar">
-      <rect x="868" y="118" width="248" height="248" rx="56"/>
+      <circle cx="958" cy="168" r="78"/>
     </clipPath>
     """
     body = f"""
-      {glass_panel(28, 28, 1144, 492, 24)}
-      <text class="sans" x="64" y="78" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">SUNIL BISHNOI  ·  VADODARA, INDIA</text>
-      {status_pill(64, 98, "Active")}
-      <text class="serif" x="64" y="196" fill="{INK}" font-size="42" font-style="italic">Sunil</text>
-      <text class="sans" x="64" y="258" fill="{INK}" font-size="64" font-weight="700">Bishnoi</text>
-      <text class="sans" x="64" y="300" fill="{CYAN}" font-size="18" font-weight="600">Cybersecurity &amp; Infrastructure</text>
-      <text class="sans" x="64" y="332" fill="{MUTED}" font-size="18">Network · Data Center · IAM · SOC / VAPT</text>
-      <g transform="translate(64,360)">
-        <rect width="268" height="36" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
-        <text class="sans" x="16" y="23" fill="{INK}" font-size="13">IndianOil · Gujarat Refinery</text>
+      {glass_panel(24, 24, 1152, 564, 24)}
+      <g transform="translate(48,48)">
+        <rect width="292" height="32" rx="16" fill="#0b1120" fill-opacity="0.8" stroke="{EMERALD}" stroke-opacity="0.55"/>
+        <circle class="pulse" cx="16" cy="16" r="4.4" fill="{EMERALD}"/>
+        <text class="mono" x="28" y="21" fill="{INK}" font-size="12">LIVE · INDIANOIL GUJARAT REFINERY</text>
       </g>
-      <g transform="translate(344,360)">
-        <rect width="214" height="36" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
-        <text class="sans" x="16" y="23" fill="{AMBER}" font-size="13">Ex-iSecurify · SIEM / VAPT</text>
+      <text class="sans" x="48" y="148" fill="{INK}" font-size="54" font-weight="700">Sunil Bishnoi</text>
+      <text class="sans" x="48" y="186" fill="url(#titleGlow)" font-size="20" font-weight="700">Cybersecurity &amp; Infrastructure · SOC / VAPT / Cloud Security</text>
+      <text class="sans" x="48" y="218" fill="{MUTED}" font-size="16">Network · Data Center · IAM at IndianOil, building toward cloud security.</text>
+      <text class="mono" x="48" y="338" fill="{EMERALD}" font-size="15">$ whoami → network · data-center · iam · blue/red ops</text>
+      <rect class="blink" x="524" y="324" width="8" height="16" fill="{EMERALD}"/>
+      {pill(48, 368, "IndianOil · Gujarat Refinery", CYAN)}
+      {pill(268, 368, "Ex-iSecurify", AMBER)}
+      {pill(392, 368, "B.Tech CSE · 8.23 CGPA", INDIGO)}
+      <text class="sans" x="48" y="448" fill="{INK}" font-size="22" font-weight="700">Less noise, more signal.</text>
+      <text class="sans" x="48" y="480" fill="{DIM}" font-size="14">Vadodara, Gujarat, India · ITM (SLS) Baroda University</text>
+      <text class="mono" x="48" y="548" fill="{AQUA}" font-size="13">resume.sunilbishnoi.in</text>
+
+      {portrait(958, 168, 78, "heroAvatar")}
+      <text class="sans" x="958" y="274" text-anchor="middle" fill="{INK}" font-size="15" font-weight="700">@sunilkbishnoi</text>
+
+      {glass_panel(748, 304, 396, 252, 20)}
+      <text class="mono" x="772" y="336" fill="{CYAN}" font-size="12">SOC SIGNAL · LIVE</text>
+      <g transform="translate(848,430)">
+        <circle r="62" fill="none" stroke="rgba(255,255,255,0.10)"/>
+        <circle r="40" fill="none" stroke="rgba(255,255,255,0.10)"/>
+        <circle r="18" fill="none" stroke="rgba(255,255,255,0.10)"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6.5s" repeatCount="indefinite"/>
+          <path d="M0 0 L0 -62 A62 62 0 0 1 40 -47 Z" fill="{EMERALD}" opacity="0.22"/>
+          <line x1="0" y1="0" x2="0" y2="-62" stroke="{EMERALD}" stroke-width="1.6"/>
+        </g>
+        <circle class="pulse" r="3.4" fill="{EMERALD}"/>
       </g>
-      <text class="serif" x="64" y="444" fill="{MUTED}" font-size="22" font-style="italic">Less noise, more signal.</text>
-      <text class="sans" x="64" y="478" fill="{DIM}" font-size="14">B.Tech CSE · Cyber Security &amp; Networking · ITM (SLS) Baroda University</text>
-      {portrait(868, 118, 248, "heroAvatar", 56)}
-      <text class="sans" x="992" y="404" text-anchor="middle" fill="{INK}" font-size="15" font-weight="600">@sunilkbishnoi</text>
-      <text class="sans" x="992" y="428" text-anchor="middle" fill="{DIM}" font-size="13">Operator portrait</text>
+      <path class="wave" d="M980 392 C 996 372, 1012 412, 1028 392 S 1060 372, 1076 392 S 1108 412, 1124 392" fill="none" stroke="{AQUA}" stroke-width="2" stroke-dasharray="10 8"/>
+      <text class="sans" x="980" y="448" fill="{INK}" font-size="14" font-weight="700">THM 365d</text>
+      <text class="sans" x="980" y="474" fill="{MUTED}" font-size="13">CEH v13 labs</text>
+      <text class="sans" x="980" y="500" fill="{MUTED}" font-size="13">VADODARA, IN</text>
+      <text class="mono" x="980" y="530" fill="{DIM}" font-size="12">watchfloor online</text>
     """
     return wrap_svg(
         width,
         height,
         "Sunil Bishnoi — Cybersecurity and Infrastructure",
-        "Portrait hero for Sunil Bishnoi, Network Data Center and IAM at IndianOil Gujarat Refinery, formerly cybersecurity intern at iSecurify.",
+        "Liquid-glass hero for Sunil Bishnoi with portrait, IndianOil role, and live SOC signal widget.",
         body,
         extra,
     )
 
 
 def domains_svg() -> str:
-    width, height = 1200, 512
+    width, height = 1200, 548
     cards = [
-        ("01", "Defend", EMERALD, "SIEM monitoring, log correlation,", "threat hunting and incident response.", "Splunk · Wazuh · EDR · Snort · pfSense"),
-        ("02", "Attack", AMBER, "VAPT, web and network pentesting,", "OWASP Top 10 assessments.", "Burp Suite · Nmap · Metasploit · ZAP"),
-        ("03", "Automate", CYAN, "Security ops scripting and tooling", "for parsing, triage, and reporting.", "Python · Bash · TypeScript · Docker"),
-        ("04", "Research", "#7dd3fc", "Cyber R&amp;D, Home SOC Lab,", "write-ups and continuous labs.", "Wazuh · Sysmon · Ubuntu · Win10"),
+        ("01", "Defend", EMERALD, "shield", "SIEM monitoring, log correlation,", "threat hunting and incident response.", ["Splunk", "Wazuh", "EDR", "Snort"]),
+        ("02", "Attack", AMBER, "target", "VAPT, web and network pentesting,", "OWASP Top 10 assessments.", ["Burp Suite", "Nmap", "ZAP", "Nessus"]),
+        ("03", "Automate", CYAN, "bolt", "Security ops scripting and tooling", "for parsing, triage, and reporting.", ["Python", "Bash", "TypeScript", "Docker"]),
+        ("04", "Research", AQUA, "radar", "Cyber R&amp;D, Home SOC Lab,", "write-ups and continuous labs.", ["Wazuh", "Sysmon", "Ubuntu", "Win10"]),
     ]
     blocks = []
-    for index, (num, title, color, line1, line2, tools) in enumerate(cards):
+    for index, (num, title, color, icon, line1, line2, tools) in enumerate(cards):
         col = index % 2
         row = index // 2
         x = 36 + col * 576
-        y = 108 + row * 188
+        y = 112 + row * 204
+        tool_pills = []
+        tx = x + 24
+        for tool in tools:
+            tool_pills.append(pill(tx, y + 150, tool, color, glow=True))
+            tx += 24 + len(tool) * 7.15 + 10
         blocks.append(
             f"""
-            {glass_panel(x, y, 552, 172, 20)}
-            <circle cx="{x + 36}" cy="{y + 38}" r="8" fill="{color}" opacity="0.9"/>
-            <text class="sans" x="{x + 54}" y="{y + 44}" fill="{color}" font-size="14" font-weight="700" letter-spacing="1.2">{num}  {title}</text>
-            <text class="sans" x="{x + 28}" y="{y + 84}" fill="{INK}" font-size="20">{line1}</text>
-            <text class="sans" x="{x + 28}" y="{y + 112}" fill="{MUTED}" font-size="18">{line2}</text>
-            <text class="sans" x="{x + 28}" y="{y + 146}" fill="{DIM}" font-size="14">{tools}</text>
+            {glass_panel(x, y, 552, 188, 20)}
+            {icon_badge(x + 22, y + 20, color, icon)}
+            <text class="sans" x="{x + 70}" y="{y + 44}" fill="{color}" font-size="15" font-weight="700">{num}  {title}</text>
+            <rect class="scan" x="{x + 430}" y="{y + 32}" width="92" height="6" rx="3" fill="{color}" opacity="0.85"/>
+            <text class="sans" x="{x + 24}" y="{y + 86}" fill="{INK}" font-size="18">{line1}</text>
+            <text class="sans" x="{x + 24}" y="{y + 112}" fill="{MUTED}" font-size="16">{line2}</text>
+            {''.join(tool_pills)}
             """
         )
     body = f"""
-      <text class="sans" x="40" y="48" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">OPERATING DOMAINS</text>
+      <text class="mono" x="40" y="46" fill="{CYAN}" font-size="13">OPERATING DOMAINS</text>
       <text class="sans" x="40" y="84" fill="{INK}" font-size="28" font-weight="700">Four domains. One goal — ship secure systems.</text>
       {''.join(blocks)}
     """
@@ -451,37 +512,38 @@ def domains_svg() -> str:
         width,
         height,
         "Sunil Bishnoi operational domains",
-        "Defend, Attack, Automate, and Research domains covering SIEM, VAPT, scripting, and a home SOC lab.",
+        "Defend, Attack, Automate, and Research domains with glass icon badges and tool pills.",
         body,
     )
 
 
 def arsenal_svg() -> str:
-    width, height = 1200, 528
+    width, height = 1200, 548
     columns = [
-        ("SIEM &amp; Defense", EMERALD, ["Splunk", "Wazuh", "EDR", "Snort", "pfSense"]),
-        ("Offensive &amp; VAPT", AMBER, ["Burp Suite", "Nmap", "Metasploit", "OWASP ZAP", "Nessus", "OpenVAS", "Kali Linux"]),
-        ("Scripting &amp; Dev", CYAN, ["Python", "Bash", "TypeScript", "Linux CLI", "Git", "Docker"]),
-        ("Network &amp; Forensics", "#7dd3fc", ["Wireshark", "Autopsy", "Volatility", "Maltego", "Aircrack-ng", "Hydra"]),
+        ("SIEM &amp; Defense", EMERALD, "shield", ["Splunk", "Wazuh", "EDR", "Snort", "pfSense"]),
+        ("Offensive &amp; VAPT", AMBER, "target", ["Burp Suite", "Nmap", "Metasploit", "OWASP ZAP", "Nessus", "OpenVAS"]),
+        ("Scripting &amp; Dev", CYAN, "terminal", ["Python", "Bash", "TypeScript", "Linux CLI", "Git", "Docker"]),
+        ("Network &amp; Forensics", AQUA, "wave", ["Wireshark", "Autopsy", "Volatility", "Maltego", "Aircrack-ng"]),
     ]
     cols = []
-    for index, (title, color, tools) in enumerate(columns):
+    for index, (title, color, icon, tools) in enumerate(columns):
         x = 36 + index * 288
         chips = []
-        y = 168
-        for tool in tools:
-            chips.append(pill(x + 18, y, tool))
-            y += 40
+        y = 196
+        for tool_index, tool in enumerate(tools):
+            chips.append(pill(x + 18, y, tool, color, glow=tool_index % 2 == 0))
+            y += 42
         cols.append(
             f"""
-            {glass_panel(x, 108, 272, 384, 20)}
-            <circle cx="{x + 28}" cy="140" r="5" fill="{color}"/>
-            <text class="sans" x="{x + 42}" y="145" fill="{color}" font-size="14" font-weight="700">{title}</text>
+            {glass_panel(x, 112, 272, 400, 20)}
+            <rect x="{x}" y="112" width="6" height="400" rx="3" fill="{color}" opacity="0.85"/>
+            {icon_badge(x + 20, 132, color, icon)}
+            <text class="sans" x="{x + 66}" y="156" fill="{color}" font-size="14" font-weight="700">{title}</text>
             {''.join(chips)}
             """
         )
     body = f"""
-      <text class="sans" x="40" y="48" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">FIELD ARSENAL</text>
+      <text class="mono" x="40" y="46" fill="{CYAN}" font-size="13">FIELD ARSENAL</text>
       <text class="sans" x="40" y="84" fill="{INK}" font-size="28" font-weight="700">Tools stay quiet. Findings stay sharp.</text>
       {''.join(cols)}
     """
@@ -489,16 +551,19 @@ def arsenal_svg() -> str:
         width,
         height,
         "Sunil Bishnoi security and engineering toolkit",
-        "Categorized toolkit covering SIEM and defense, offensive VAPT, scripting, and network forensics.",
+        "Categorized liquid-glass toolkit covering SIEM, VAPT, scripting, and network forensics.",
         body,
     )
 
 
 def telemetry_svg(data: dict) -> str:
-    width, height = 1200, 612
+    width, height = 1200, 640
     extra = """
     <clipPath id="teleAvatar">
-      <rect x="1048" y="36" width="72" height="72" rx="22"/>
+      <circle cx="1118" cy="62" r="28"/>
+    </clipPath>
+    <clipPath id="langBar">
+      <rect x="56" y="318" width="680" height="14" rx="7"/>
     </clipPath>
     """
     stats = [
@@ -520,19 +585,16 @@ def telemetry_svg(data: dict) -> str:
         )
 
     lang_rows = []
-    bar_x = 56
-    bar_y = 292
-    bar_w = 680
     cursor = 0.0
     legend = []
     for index, (name, pct) in enumerate(data["languages"][:6]):
         color = LANG_COLORS.get(name, DIM)
-        seg_w = max(8.0, bar_w * (pct / 100.0))
+        seg_w = max(8.0, 680 * (pct / 100.0))
         lang_rows.append(
-            f'<rect x="{bar_x + cursor:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="14" fill="{color}"/>'
+            f'<rect x="{56 + cursor:.1f}" y="318" width="{seg_w:.1f}" height="14" fill="{color}"/>'
         )
         legend.append(
-            f'<g transform="translate({56 + (index % 3) * 220},{328 + (index // 3) * 28})">'
+            f'<g transform="translate({56 + (index % 3) * 220},{356 + (index // 3) * 28})">'
             f'<rect width="10" height="10" rx="3" fill="{color}"/>'
             f'<text class="sans" x="18" y="10" fill="{MUTED}" font-size="13">{xml(name)}  {pct:.1f}%</text>'
             f"</g>"
@@ -541,38 +603,51 @@ def telemetry_svg(data: dict) -> str:
 
     recent_rows = []
     for index, (name, language) in enumerate(data["recent"][:4]):
-        y = 300 + index * 38
+        y = 318 + index * 40
         recent_rows.append(
             f"""
-            <g transform="translate(780,{y})">
-              <rect width="364" height="36" rx="18" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
-              <circle class="pulse" cx="18" cy="18" r="3.6" fill="{EMERALD}" style="animation-delay:{index * 0.2}s"/>
-              <text class="sans" x="32" y="23" fill="{INK}" font-size="13">{xml(name[:26])}</text>
-              <text class="sans" x="346" y="23" text-anchor="end" fill="{DIM}" font-size="12">{xml(language)}</text>
+            <g transform="translate(796,{y})">
+              <rect width="348" height="32" rx="16" fill="#0b1120" fill-opacity="0.78" stroke="rgba(255,255,255,0.14)"/>
+              <circle class="pulse" cx="16" cy="16" r="3.4" fill="{EMERALD}" style="animation-delay:{index * 0.2}s"/>
+              <text class="sans" x="30" y="21" fill="{INK}" font-size="13">{xml(name[:24])}</text>
+              <text class="sans" x="332" y="21" text-anchor="end" fill="{DIM}" font-size="12">{xml(language)}</text>
             </g>
             """
         )
 
+    spark = "M56 556 C 88 540, 118 572, 150 554 S 206 536, 240 556 S 296 576, 332 552 S 388 534, 424 556 S 480 576, 516 552 S 572 536, 608 556 S 664 574, 700 552 S 728 544, 736 556"
     body = f"""
-      <text class="sans" x="40" y="52" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">OPERATOR DOSSIER</text>
+      <text class="mono" x="40" y="50" fill="{CYAN}" font-size="13">OPERATOR DOSSIER</text>
       <text class="sans" x="40" y="88" fill="{INK}" font-size="28" font-weight="700">GitHub telemetry and field credentials.</text>
-      {status_pill(860, 48, "Synced")}
-      {portrait(1048, 36, 72, "teleAvatar", 22)}
+      <g transform="translate(900,42)">
+        <rect width="108" height="30" rx="15" fill="#0b1120" fill-opacity="0.8" stroke="{EMERALD}" stroke-opacity="0.5"/>
+        <circle class="pulse" cx="16" cy="15" r="4" fill="{EMERALD}"/>
+        <text class="sans" x="28" y="20" fill="{INK}" font-size="13">Synced</text>
+      </g>
+      {portrait(1118, 62, 28, "teleAvatar")}
       {''.join(tiles)}
       {glass_panel(36, 262, 724, 196, 20)}
-      <text class="sans" x="56" y="286" fill="{DIM}" font-size="13">Top languages · public repos</text>
-      <rect x="56" y="292" width="680" height="14" rx="7" fill="rgba(255,255,255,0.08)"/>
-      <clipPath id="langClip"><rect x="56" y="292" width="680" height="14" rx="7"/></clipPath>
-      <g clip-path="url(#langClip)">{''.join(lang_rows)}</g>
+      <text class="sans" x="56" y="294" fill="{DIM}" font-size="13">Top languages · public repos</text>
+      <rect x="56" y="318" width="680" height="14" rx="7" fill="rgba(255,255,255,0.08)"/>
+      <g clip-path="url(#langBar)">
+        {''.join(lang_rows)}
+        <rect class="shimmer" x="56" y="318" width="90" height="14" fill="url(#barShine)"/>
+      </g>
       {''.join(legend)}
       {glass_panel(776, 262, 388, 196, 20)}
-      <text class="sans" x="796" y="286" fill="{DIM}" font-size="13">Recent public pushes</text>
+      <text class="sans" x="796" y="294" fill="{DIM}" font-size="13">Recent public pushes</text>
       {''.join(recent_rows)}
-      {glass_panel(36, 478, 1128, 98, 20)}
-      <text class="sans" x="60" y="516" fill="{AMBER}" font-size="15" font-weight="600">CEH v13 AI labs · EC-Council</text>
-      <text class="sans" x="60" y="546" fill="{MUTED}" font-size="14">Google Cybersecurity · Coursera    ·    Microsoft Learn · Entra ID &amp; Sentinel</text>
-      <text class="sans" x="820" y="516" fill="{EMERALD}" font-size="15" font-weight="600">Status  Active</text>
-      <text class="sans" x="820" y="546" fill="{DIM}" font-size="14">Last sync  {xml(data["synced_at"])}</text>
+      {glass_panel(36, 478, 724, 126, 20)}
+      <clipPath id="waveClip"><rect x="48" y="518" width="700" height="72" rx="12"/></clipPath>
+      <text class="sans" x="56" y="508" fill="{DIM}" font-size="13">Live activity wave</text>
+      <g clip-path="url(#waveClip)">
+        <path class="wave" d="{spark}" fill="none" stroke="{CYAN}" stroke-width="2.4" stroke-dasharray="12 8"/>
+        <path d="{spark}" fill="none" stroke="{EMERALD}" stroke-width="1.2" opacity="0.45"/>
+      </g>
+      {glass_panel(776, 478, 388, 126, 20)}
+      <text class="sans" x="796" y="512" fill="{AMBER}" font-size="14" font-weight="700">CEH v13 AI labs · EC-Council</text>
+      <text class="sans" x="796" y="538" fill="{MUTED}" font-size="13">Google Cybersecurity · Microsoft Sentinel</text>
+      <text class="sans" x="796" y="568" fill="{EMERALD}" font-size="13">Status Active · {xml(data["synced_at"])}</text>
     """
     return wrap_svg(
         width,
@@ -587,12 +662,17 @@ def telemetry_svg(data: dict) -> str:
 def connect_svg() -> str:
     width, height = 1200, 280
     body = f"""
-      {glass_panel(28, 28, 1144, 224, 24)}
-      <text class="sans" x="64" y="78" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">OPEN CHANNEL</text>
-      {status_pill(980, 52, "Open")}
-      <text class="serif" x="64" y="140" fill="{INK}" font-size="40" font-style="italic">Less noise, more signal.</text>
-      <text class="sans" x="64" y="180" fill="{MUTED}" font-size="18">Open to security engineering, SOC, and cloud security collaborations.</text>
-      <text class="sans" x="64" y="216" fill="{DIM}" font-size="14">sunilbishnoi.in   ·   resume.sunilbishnoi.in   ·   github.com/sunilkbishnoi</text>
+      {glass_panel(24, 24, 1152, 232, 24)}
+      <text class="mono" x="56" y="72" fill="{CYAN}" font-size="13">OPEN CHANNEL</text>
+      <g transform="translate(1028,50)">
+        <rect width="96" height="30" rx="15" fill="#0b1120" fill-opacity="0.8" stroke="{EMERALD}" stroke-opacity="0.5"/>
+        <circle class="pulse" cx="16" cy="15" r="4" fill="{EMERALD}"/>
+        <text class="sans" x="28" y="20" fill="{INK}" font-size="13">Open</text>
+      </g>
+      <text class="sans" x="56" y="132" fill="{INK}" font-size="36" font-weight="700">Less noise, more signal.</text>
+      <text class="sans" x="56" y="170" fill="{MUTED}" font-size="18">Open to security engineering, SOC, and cloud security collaborations.</text>
+      <text class="sans" x="56" y="208" fill="{DIM}" font-size="14">sunilbishnoi.in · resume.sunilbishnoi.in · github.com/sunilkbishnoi</text>
+      <path class="wave" d="M860 196 C 884 172, 908 220, 932 196 S 980 172, 1004 196 S 1052 220, 1076 196 S 1124 172, 1148 196" fill="none" stroke="{AQUA}" stroke-width="2.2" stroke-dasharray="10 8"/>
     """
     return wrap_svg(
         width,
@@ -601,6 +681,36 @@ def connect_svg() -> str:
         "Open to security engineering, SOC, and cloud security collaborations with Sunil Bishnoi.",
         body,
     )
+
+
+def button_svg(label: str, accent: str) -> str:
+    width = 36 + len(label) * 8.6
+    height = 42
+    bold = base64.b64encode((FONTS / "inter-bold.ttf").read_bytes()).decode("ascii")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height}" viewBox="0 0 {width:.0f} {height}" role="img" aria-label="{xml(label)}">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @font-face{{font-family:SBSans;font-weight:700;src:url(data:font/ttf;base64,{bold}) format('truetype');}}
+    .sans{{font-family:SBSans, Inter, 'Segoe UI', Helvetica, Arial, sans-serif;}}
+  </style>
+  <rect x="1" y="1" width="{width - 2:.0f}" height="40" rx="20" fill="#0b1120" fill-opacity="0.88"/>
+  <rect x="1" y="1" width="{width - 2:.0f}" height="12" rx="20" fill="url(#topSheen)"/>
+  <rect x="1.2" y="1.2" width="{width - 2.4:.0f}" height="39.6" rx="19.5" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
+  <circle cx="18" cy="21" r="4" fill="{accent}"/>
+  <text class="sans" x="30" y="26.5" fill="#f7fbff" font-size="14" font-weight="700">{xml(label)}</text>
+</svg>
+"""
 
 
 def write_svg(name: str, content: str) -> Path:
@@ -612,8 +722,10 @@ def write_svg(name: str, content: str) -> Path:
 
 
 def main() -> None:
-    global AVATAR_B64
+    global AVATAR_B64, FONT_CSS, CLIP_SEQ
+    CLIP_SEQ = 0
     AVATAR_B64 = ensure_avatar()
+    FONT_CSS = load_font_css()
     telemetry = fetch_telemetry()
     outputs = {
         "hero.svg": hero_svg(),
@@ -621,6 +733,12 @@ def main() -> None:
         "arsenal.svg": arsenal_svg(),
         "telemetry.svg": telemetry_svg(telemetry),
         "connect.svg": connect_svg(),
+        "btn-resume.svg": button_svg("Resume", CYAN),
+        "btn-portfolio.svg": button_svg("Portfolio", EMERALD),
+        "btn-linkedin.svg": button_svg("LinkedIn", INDIGO),
+        "btn-tryhackme.svg": button_svg("TryHackMe", AMBER),
+        "btn-x.svg": button_svg("X", AQUA),
+        "btn-email.svg": button_svg("Email", EMERALD),
     }
     for name, content in outputs.items():
         path = write_svg(name, content)
