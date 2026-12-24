@@ -1,0 +1,51 @@
+{
+  "public_repos": 36,
+  "stars": 27,
+  "followers": 17,
+  "languages": [
+    [
+      "JavaScript",
+      42.9
+    ],
+    [
+      "TypeScript",
+      39.0
+    ],
+    [
+      "HTML",
+      8.5
+    ],
+    [
+      "CSS",
+      6.3
+    ],
+    [
+      "Kotlin",
+      2.4
+    ],
+    [
+      "Other",
+      0.9
+    ]
+  ],
+  "recent": [
+    [
+      "Tauros",
+      "TypeScript"
+    ],
+    [
+      "Stream-UPI-goal-updater",
+      "TypeScript"
+    ],
+    [
+      "bishnoisunil",
+      "CSS"
+    ],
+    [
+      "me",
+      "TypeScript"
+    ]
+  ],
+  "source": "live GitHub API",
+  "synced_at": "24 Dec 2026 · 15:52 IST"
+}

@@ -17,7 +17,7 @@
 > Role:         Cyber Security & Networking Enthusiast
 > Status:       Learning, Building, Breaking (ethically 😉)
 > Website:      https://sunilbishnoi.me
-> Email:        sunilkbishnoi83@gmail.com
+> Email:        contact@sunilbishnoi.in
 > Current Ops:  CTFs | Pentesting | Labs | Certifications
 > Base:         India
 ````
