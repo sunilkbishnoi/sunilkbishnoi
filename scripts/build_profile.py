@@ -6,11 +6,13 @@ Python 3 standard library only. Run from the repository root:
     python3 scripts/build_profile.py
 
 Uses GITHUB_TOKEN when set. Falls back to the last verified snapshot if the
-GitHub API is offline or rate-limited.
+GitHub API is offline or rate-limited. The portrait is embedded from
+assets/avatar.jpg so GitHub's image proxy never needs an external URL.
 """
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import urllib.error
@@ -24,9 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 USERNAME = "sunilkbishnoi"
+AVATAR_URL = "https://avatars.githubusercontent.com/u/151768792?v=4"
+AVATAR_PATH = ASSETS / "avatar.jpg"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Last verified public snapshot (24 Dec 2026) used when the API is unavailable.
 FALLBACK = {
     "public_repos": 36,
     "stars": 27,
@@ -48,18 +51,15 @@ FALLBACK = {
     "source": "fallback snapshot",
 }
 
-BG = "#0b0e14"
-CARD = "#10151f"
-CARD_2 = "#141b27"
-BORDER = "#1f2937"
-BORDER_2 = "#263042"
-INK = "#e8edf5"
-MUTED = "#94a3b8"
-DIM = "#64748b"
+BG = "#05070d"
+INK = "#f4f7fb"
+MUTED = "#b7c2d4"
+DIM = "#8b97ab"
 EMERALD = "#10b981"
 CYAN = "#38bdf8"
+INDIGO = "#6366f1"
 AMBER = "#f59e0b"
-GRID = "#1a2332"
+ICE = "#e8f4ff"
 
 FONT_SANS = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_SERIF = "Georgia, 'Times New Roman', Times, serif"
@@ -74,6 +74,8 @@ LANG_COLORS = {
     "Kotlin": "#a78bfa",
     "Other": DIM,
 }
+
+AVATAR_B64 = ""
 
 
 def xml(text: object) -> str:
@@ -132,7 +134,7 @@ def language_breakdown(repos: list[dict]) -> list[tuple[str, float]]:
             continue
         try:
             payload = fetch_json(languages_url)
-        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError, OSError):
             continue
         if not isinstance(payload, dict):
             continue
@@ -211,226 +213,238 @@ def fetch_telemetry() -> dict:
     return data
 
 
+def ensure_avatar() -> str:
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    data = b""
+    try:
+        req = urllib.request.Request(
+            AVATAR_URL,
+            headers={"User-Agent": "sunilkbishnoi-profile-builder", "Accept": "image/jpeg"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as response:
+            data = response.read()
+        if data.startswith(b"\xff\xd8"):
+            AVATAR_PATH.write_bytes(data)
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        print(f"Avatar download unavailable ({exc}); using saved portrait.")
+    if not data and AVATAR_PATH.exists():
+        data = AVATAR_PATH.read_bytes()
+    if not data.startswith(b"\xff\xd8"):
+        raise SystemExit("Portrait missing: expected assets/avatar.jpg")
+    return base64.b64encode(data).decode("ascii")
+
+
 def shared_css() -> str:
-    return f"""
-      .sans {{ font-family: {FONT_SANS}; }}
-      .serif {{ font-family: {FONT_SERIF}; }}
-      .mono {{ font-family: {FONT_MONO}; }}
-      .pulse {{ animation: pulse 1.8s ease-in-out infinite; }}
-      .blink {{ animation: blink 1.1s steps(2, end) infinite; }}
-      .scan {{ animation: scan 7.5s linear infinite; }}
-      .drift {{ animation: drift 18s linear infinite; }}
-      .bar {{ animation: bar 3.4s ease-in-out infinite; }}
-      .fade {{ animation: fade 4.8s ease-in-out infinite; }}
-      @keyframes pulse {{
-        0%, 100% {{ opacity: 1; }}
-        50% {{ opacity: 0.28; }}
-      }}
-      @keyframes blink {{
-        0%, 49% {{ opacity: 1; }}
-        50%, 100% {{ opacity: 0; }}
-      }}
-      @keyframes scan {{
-        0% {{ transform: translateY(-40px); }}
-        100% {{ transform: translateY(560px); }}
-      }}
-      @keyframes drift {{
-        0% {{ transform: translateX(0); }}
-        100% {{ transform: translateX(-80px); }}
-      }}
-      @keyframes bar {{
-        0%, 100% {{ opacity: 0.45; }}
-        50% {{ opacity: 1; }}
-      }}
-      @keyframes fade {{
-        0%, 100% {{ opacity: 0.35; }}
-        50% {{ opacity: 0.9; }}
-      }}
+    return """
+      .sans { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      .orb-a { animation: driftA 16s ease-in-out infinite; }
+      .orb-b { animation: driftB 19s ease-in-out infinite; }
+      .orb-c { animation: driftC 22s ease-in-out infinite; }
+      .shimmer { animation: shimmer 7.5s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes driftA {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(36px, 18px); }
+      }
+      @keyframes driftB {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(-28px, 22px); }
+      }
+      @keyframes driftC {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(22px, -26px); }
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(-420px); opacity: 0; }
+        18% { opacity: 0.55; }
+        55% { transform: translateX(980px); opacity: 0.2; }
+        100% { transform: translateX(1280px); opacity: 0; }
+      }
     """
 
 
-def wrap_svg(width: int, height: int, title: str, desc: str, body: str, extra_css: str = "") -> str:
+def glass_defs(width: int, height: int) -> str:
+    return f"""
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="28%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="68%" stop-color="#10b981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassTint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0b1220" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="aurora" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="28"/>
+    </clipPath>
+    """
+
+
+def wrap_svg(width: int, height: int, title: str, desc: str, body: str, extra_defs: str = "") -> str:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">{xml(title)}</title>
   <desc id="desc">{xml(desc)}</desc>
   <defs>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#121826"/>
-      <stop offset="100%" stop-color="{BG}"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{EMERALD}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{EMERALD}" stop-opacity="0.45"/>
-    </linearGradient>
-    <linearGradient id="scanfade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{CYAN}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="{GRID}" stroke-width="1"/>
-    </pattern>
-    <clipPath id="frame">
-      <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="22"/>
-    </clipPath>
+    {glass_defs(width, height)}
+    {extra_defs}
   </defs>
   <style>
     {shared_css()}
-    {extra_css}
   </style>
-  <rect width="{width}" height="{height}" rx="22" fill="url(#panel)"/>
-  <rect width="{width}" height="{height}" rx="22" fill="url(#grid)" opacity="0.55"/>
+  <rect width="{width}" height="{height}" rx="28" fill="{BG}"/>
   <g clip-path="url(#frame)">
+    <g filter="url(#aurora)">
+      <circle class="orb-a" cx="160" cy="70" r="170" fill="{CYAN}" opacity="0.34"/>
+      <circle class="orb-b" cx="1040" cy="90" r="190" fill="{INDIGO}" opacity="0.30"/>
+      <circle class="orb-c" cx="620" cy="{height - 20}" r="210" fill="{EMERALD}" opacity="0.22"/>
+      <circle class="orb-a" cx="900" cy="{height * 0.55:.0f}" r="120" fill="{ICE}" opacity="0.10"/>
+    </g>
     {body}
-    <rect class="scan" x="0" y="0" width="{width}" height="36" fill="url(#scanfade)"/>
+    <rect class="shimmer" x="0" y="0" width="180" height="{height}" fill="url(#shimmerGrad)"/>
   </g>
-  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="22" fill="none" stroke="{BORDER_2}" stroke-width="1.5"/>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="28" fill="none" stroke="url(#rim)" stroke-width="1.4"/>
 </svg>
 """
 
 
-def corner_ticks(width: int, height: int) -> str:
-    marks = [
-        (18, 18, 1, 1),
-        (width - 18, 18, -1, 1),
-        (18, height - 18, 1, -1),
-        (width - 18, height - 18, -1, -1),
-    ]
-    parts = []
-    for x, y, sx, sy in marks:
-        parts.append(
-            f'<path d="M{x} {y + 12 * sy} V{y} H{x + 12 * sx}" fill="none" stroke="{CYAN}" stroke-width="1.4" opacity="0.7"/>'
-        )
-    return "".join(parts)
+def glass_panel(x: float, y: float, w: float, h: float, rx: float = 18) -> str:
+    return f"""
+      <g filter="url(#lift)">
+        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="rgba(255,255,255,0.07)"/>
+        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#glassTint)"/>
+        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#sheen)"/>
+        <rect x="{x + 0.6}" y="{y + 0.6}" width="{w - 1.2}" height="{h - 1.2}" rx="{rx}" fill="none" stroke="url(#rim)" stroke-width="1.15"/>
+      </g>
+    """
 
 
 def status_pill(x: int, y: int, label: str, color: str = EMERALD) -> str:
-    width = 18 + len(label) * 7.4
+    width = 28 + len(label) * 7.6
     return f"""
       <g transform="translate({x},{y})">
-        <rect x="0" y="0" width="{width:.0f}" height="24" rx="12" fill="{CARD_2}" stroke="{BORDER_2}"/>
-        <circle class="pulse" cx="12" cy="12" r="4" fill="{color}"/>
-        <text class="mono" x="22" y="16" fill="{INK}" font-size="11" letter-spacing="1.2">{xml(label)}</text>
+        <rect width="{width:.0f}" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)"/>
+        <circle class="pulse" cx="15" cy="15" r="4.2" fill="{color}"/>
+        <text class="sans" x="26" y="20" fill="{INK}" font-size="12" font-weight="600">{xml(label)}</text>
       </g>
     """
 
 
-def chip(x: float, y: float, label: str, accent: str = CYAN) -> tuple[str, float]:
-    width = 16 + len(label) * 7.15
-    markup = f"""
+def pill(x: float, y: float, label: str) -> str:
+    width = 22 + len(label) * 7.35
+    return f"""
       <g transform="translate({x:.1f},{y:.1f})">
-        <rect width="{width:.1f}" height="26" rx="7" fill="{CARD}" stroke="{BORDER_2}"/>
-        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="{accent}"/>
-        <text class="mono" x="12" y="17.5" fill="{INK}" font-size="12">{xml(label)}</text>
+        <rect width="{width:.1f}" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+        <text class="sans" x="12" y="20" fill="{INK}" font-size="13">{xml(label)}</text>
       </g>
     """
-    return markup, width
+
+
+def portrait(x: float, y: float, size: float, clip_id: str, radius: float) -> str:
+    href = f"data:image/jpeg;base64,{AVATAR_B64}"
+    return f"""
+      <g>
+        <rect x="{x - 10}" y="{y - 10}" width="{size + 20}" height="{size + 20}" rx="{radius + 8}" fill="{CYAN}" opacity="0.18" filter="url(#glow)"/>
+        {glass_panel(x - 8, y - 8, size + 16, size + 16, radius + 6)}
+        <image href="{href}" xlink:href="{href}" x="{x}" y="{y}" width="{size}" height="{size}" clip-path="url(#{clip_id})" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{radius}" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <path d="M{x + 18} {y + 10} C {x + size * 0.42} {y + 4}, {x + size * 0.62} {y + 8}, {x + size - 22} {y + 18}" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+    """
 
 
 def hero_svg() -> str:
-    width, height = 1200, 468
-    mesh = []
-    for i in range(9):
-        y = 318 + i * 16
-        mesh.append(
-            f'<path d="M0 {y} C 220 {y - 28 - i * 2}, 520 {y + 18}, 780 {y - 10}, 1200 {y + 8}" fill="none" stroke="{CYAN}" stroke-opacity="{0.05 + i * 0.012:.3f}" stroke-width="1"/>'
-        )
-    for i in range(13):
-        x = 40 + i * 92
-        mesh.append(
-            f'<path d="M{x} 300 C {x + 18} 360, {x - 22} 410, {x + 8} 468" fill="none" stroke="{EMERALD}" stroke-opacity="0.08" stroke-width="1"/>'
-        )
-
+    width, height = 1200, 548
+    extra = """
+    <clipPath id="heroAvatar">
+      <rect x="868" y="118" width="248" height="248" rx="56"/>
+    </clipPath>
+    """
     body = f"""
-      {corner_ticks(width, height)}
-      <g class="drift" opacity="0.9">{''.join(mesh)}</g>
-      <text class="mono" x="40" y="42" fill="{CYAN}" font-size="12" letter-spacing="2.4">SB / OPERATOR CONSOLE</text>
-      <text class="mono" x="430" y="42" fill="{DIM}" font-size="12" letter-spacing="1.8">VADODARA · GUJARAT · IN</text>
-      {status_pill(1008, 26, "LIVE OPS")}
-      <text class="mono" x="40" y="92" fill="{EMERALD}" font-size="16">&gt; whoami</text>
-      <rect class="blink" x="132" y="78" width="9" height="16" fill="{EMERALD}"/>
-      <text class="serif" x="40" y="168" fill="{INK}" font-size="46" font-style="italic">Sunil</text>
-      <text class="sans" x="40" y="232" fill="{INK}" font-size="68" font-weight="700">Bishnoi</text>
-      <text class="mono" x="40" y="272" fill="{CYAN}" font-size="15" letter-spacing="1.6">CYBERSECURITY &amp; INFRASTRUCTURE</text>
-      <text class="sans" x="40" y="304" fill="{MUTED}" font-size="18">Network · Data Center · IAM · SOC / VAPT</text>
-      <g transform="translate(40,332)">
-        <rect width="292" height="34" rx="8" fill="{CARD_2}" stroke="{BORDER_2}"/>
-        <text class="mono" x="14" y="22" fill="{INK}" font-size="12">INDIANOIL · GUJARAT REFINERY</text>
+      {glass_panel(28, 28, 1144, 492, 24)}
+      <text class="sans" x="64" y="78" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">SUNIL BISHNOI  ·  VADODARA, INDIA</text>
+      {status_pill(64, 98, "Active")}
+      <text class="serif" x="64" y="196" fill="{INK}" font-size="42" font-style="italic">Sunil</text>
+      <text class="sans" x="64" y="258" fill="{INK}" font-size="64" font-weight="700">Bishnoi</text>
+      <text class="sans" x="64" y="300" fill="{CYAN}" font-size="18" font-weight="600">Cybersecurity &amp; Infrastructure</text>
+      <text class="sans" x="64" y="332" fill="{MUTED}" font-size="18">Network · Data Center · IAM · SOC / VAPT</text>
+      <g transform="translate(64,360)">
+        <rect width="268" height="36" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+        <text class="sans" x="16" y="23" fill="{INK}" font-size="13">IndianOil · Gujarat Refinery</text>
       </g>
-      <g transform="translate(344,332)">
-        <rect width="214" height="34" rx="8" fill="{CARD_2}" stroke="{BORDER_2}"/>
-        <text class="mono" x="14" y="22" fill="{AMBER}" font-size="12">EX-ISECURIFY · SIEM / VAPT</text>
+      <g transform="translate(344,360)">
+        <rect width="214" height="36" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+        <text class="sans" x="16" y="23" fill="{AMBER}" font-size="13">Ex-iSecurify · SIEM / VAPT</text>
       </g>
-      <text class="serif" x="40" y="418" fill="{MUTED}" font-size="20" font-style="italic">Less noise, more signal.</text>
-      <text class="mono" x="40" y="444" fill="{DIM}" font-size="12">B.Tech CSE · Cyber Security &amp; Networking · ITM (SLS) Baroda University</text>
-
-      <g transform="translate(930,248)">
-        <circle r="138" fill="{CARD}" stroke="{BORDER_2}"/>
-        <circle r="104" fill="none" stroke="{BORDER}" />
-        <circle r="68" fill="none" stroke="{BORDER}" />
-        <circle r="32" fill="none" stroke="{BORDER}" />
-        <line x1="-138" y1="0" x2="138" y2="0" stroke="{BORDER}"/>
-        <line x1="0" y1="-138" x2="0" y2="138" stroke="{BORDER}"/>
-        <circle cx="46" cy="-38" r="3.5" fill="{AMBER}" class="fade"/>
-        <circle cx="-52" cy="28" r="3" fill="{CYAN}" class="pulse"/>
-        <circle cx="22" cy="54" r="2.6" fill="{EMERALD}" class="fade"/>
-        <g>
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7.5s" repeatCount="indefinite"/>
-          <path d="M0 0 L0 -138 A138 138 0 0 1 92 -102 Z" fill="url(#sweep)"/>
-          <line x1="0" y1="0" x2="0" y2="-138" stroke="{EMERALD}" stroke-width="1.6"/>
-        </g>
-        <circle r="5" fill="{EMERALD}"/>
-        <text class="mono" x="0" y="168" text-anchor="middle" fill="{DIM}" font-size="11" letter-spacing="1.8">SOC RADAR · WATCHFLOOR</text>
-      </g>
+      <text class="serif" x="64" y="444" fill="{MUTED}" font-size="22" font-style="italic">Less noise, more signal.</text>
+      <text class="sans" x="64" y="478" fill="{DIM}" font-size="14">B.Tech CSE · Cyber Security &amp; Networking · ITM (SLS) Baroda University</text>
+      {portrait(868, 118, 248, "heroAvatar", 56)}
+      <text class="sans" x="992" y="404" text-anchor="middle" fill="{INK}" font-size="15" font-weight="600">@sunilkbishnoi</text>
+      <text class="sans" x="992" y="428" text-anchor="middle" fill="{DIM}" font-size="13">Operator portrait</text>
     """
     return wrap_svg(
         width,
         height,
         "Sunil Bishnoi — Cybersecurity and Infrastructure",
-        "Operator console hero for Sunil Bishnoi, Network Data Center and IAM at IndianOil Gujarat Refinery, formerly cybersecurity intern at iSecurify.",
+        "Portrait hero for Sunil Bishnoi, Network Data Center and IAM at IndianOil Gujarat Refinery, formerly cybersecurity intern at iSecurify.",
         body,
+        extra,
     )
 
 
 def domains_svg() -> str:
-    width, height = 1200, 448
+    width, height = 1200, 512
     cards = [
-        ("01", "DEFEND", EMERALD, "SIEM monitoring, log correlation,", "threat hunting and incident response.", "Splunk · Wazuh · EDR · Snort · pfSense"),
-        ("02", "ATTACK", AMBER, "VAPT, web and network pentesting,", "OWASP Top 10 assessments.", "Burp Suite · Nmap · Metasploit · ZAP"),
-        ("03", "AUTOMATE", CYAN, "Security ops scripting and tooling", "for parsing, triage, and reporting.", "Python · Bash · TypeScript · Docker"),
-        ("04", "RESEARCH", "#7dd3fc", "Cyber R&amp;D, Home SOC Lab,", "write-ups and continuous labs.", "Wazuh · Sysmon · Ubuntu · Win10"),
+        ("01", "Defend", EMERALD, "SIEM monitoring, log correlation,", "threat hunting and incident response.", "Splunk · Wazuh · EDR · Snort · pfSense"),
+        ("02", "Attack", AMBER, "VAPT, web and network pentesting,", "OWASP Top 10 assessments.", "Burp Suite · Nmap · Metasploit · ZAP"),
+        ("03", "Automate", CYAN, "Security ops scripting and tooling", "for parsing, triage, and reporting.", "Python · Bash · TypeScript · Docker"),
+        ("04", "Research", "#7dd3fc", "Cyber R&amp;D, Home SOC Lab,", "write-ups and continuous labs.", "Wazuh · Sysmon · Ubuntu · Win10"),
     ]
     blocks = []
     for index, (num, title, color, line1, line2, tools) in enumerate(cards):
         col = index % 2
         row = index // 2
         x = 36 + col * 576
-        y = 92 + row * 168
-        delay = index * 0.35
+        y = 108 + row * 188
         blocks.append(
             f"""
-            <g transform="translate({x},{y})">
-              <rect width="552" height="152" rx="16" fill="{CARD}" stroke="{BORDER_2}"/>
-              <rect x="0" y="0" width="6" height="152" rx="3" fill="{color}"/>
-              <text class="mono" x="28" y="34" fill="{color}" font-size="13" letter-spacing="2">{num}  {title}</text>
-              <circle class="pulse" cx="524" cy="30" r="5" fill="{color}" style="animation-delay:{delay}s"/>
-              <text class="sans" x="28" y="70" fill="{INK}" font-size="18">{line1}</text>
-              <text class="sans" x="28" y="96" fill="{MUTED}" font-size="18">{line2}</text>
-              <text class="mono" x="28" y="128" fill="{DIM}" font-size="13">{tools}</text>
-              <g transform="translate(430,118)">
-                <rect class="bar" x="0" y="0" width="18" height="6" rx="2" fill="{color}" style="animation-delay:0s"/>
-                <rect class="bar" x="24" y="0" width="18" height="6" rx="2" fill="{color}" style="animation-delay:.25s"/>
-                <rect class="bar" x="48" y="0" width="18" height="6" rx="2" fill="{color}" style="animation-delay:.5s"/>
-                <rect class="bar" x="72" y="0" width="18" height="6" rx="2" fill="{color}" style="animation-delay:.75s"/>
-              </g>
-            </g>
+            {glass_panel(x, y, 552, 172, 20)}
+            <circle cx="{x + 36}" cy="{y + 38}" r="8" fill="{color}" opacity="0.9"/>
+            <text class="sans" x="{x + 54}" y="{y + 44}" fill="{color}" font-size="14" font-weight="700" letter-spacing="1.2">{num}  {title}</text>
+            <text class="sans" x="{x + 28}" y="{y + 84}" fill="{INK}" font-size="20">{line1}</text>
+            <text class="sans" x="{x + 28}" y="{y + 112}" fill="{MUTED}" font-size="18">{line2}</text>
+            <text class="sans" x="{x + 28}" y="{y + 146}" fill="{DIM}" font-size="14">{tools}</text>
             """
         )
     body = f"""
-      {corner_ticks(width, height)}
-      <text class="mono" x="40" y="42" fill="{CYAN}" font-size="12" letter-spacing="2.4">02 / OPERATIONAL MATRIX</text>
-      <text class="sans" x="40" y="72" fill="{INK}" font-size="26" font-weight="700">Four domains. One goal — ship secure systems.</text>
+      <text class="sans" x="40" y="48" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">OPERATING DOMAINS</text>
+      <text class="sans" x="40" y="84" fill="{INK}" font-size="28" font-weight="700">Four domains. One goal — ship secure systems.</text>
       {''.join(blocks)}
     """
     return wrap_svg(
@@ -443,37 +457,32 @@ def domains_svg() -> str:
 
 
 def arsenal_svg() -> str:
-    width, height = 1200, 468
+    width, height = 1200, 528
     columns = [
-        ("SIEM &amp; DEFENSE", EMERALD, ["Splunk", "Wazuh", "EDR", "Snort", "pfSense"]),
-        ("OFFENSIVE &amp; VAPT", AMBER, ["Burp Suite", "Nmap", "Metasploit", "OWASP ZAP", "Nessus", "OpenVAS", "Kali Linux"]),
-        ("SCRIPTING &amp; DEV", CYAN, ["Python", "Bash", "TypeScript", "Linux CLI", "Git", "Docker"]),
-        ("NETWORK &amp; FORENSICS", "#7dd3fc", ["Wireshark", "Autopsy", "Volatility", "Maltego", "Aircrack-ng", "Hydra"]),
+        ("SIEM &amp; Defense", EMERALD, ["Splunk", "Wazuh", "EDR", "Snort", "pfSense"]),
+        ("Offensive &amp; VAPT", AMBER, ["Burp Suite", "Nmap", "Metasploit", "OWASP ZAP", "Nessus", "OpenVAS", "Kali Linux"]),
+        ("Scripting &amp; Dev", CYAN, ["Python", "Bash", "TypeScript", "Linux CLI", "Git", "Docker"]),
+        ("Network &amp; Forensics", "#7dd3fc", ["Wireshark", "Autopsy", "Volatility", "Maltego", "Aircrack-ng", "Hydra"]),
     ]
     cols = []
     for index, (title, color, tools) in enumerate(columns):
         x = 36 + index * 288
         chips = []
-        y = 136
+        y = 168
         for tool in tools:
-            markup, _ = chip(x + 18, y, tool, color)
-            chips.append(markup)
-            y += 36
+            chips.append(pill(x + 18, y, tool))
+            y += 40
         cols.append(
             f"""
-            <g>
-              <rect x="{x}" y="88" width="272" height="348" rx="16" fill="{CARD}" stroke="{BORDER_2}"/>
-              <rect x="{x}" y="88" width="272" height="4" rx="2" fill="{color}"/>
-              <circle class="pulse" cx="{x + 248}" cy="114" r="4" fill="{color}"/>
-              <text class="mono" x="{x + 18}" y="118" fill="{color}" font-size="12" letter-spacing="1.4">{title}</text>
-              {''.join(chips)}
-            </g>
+            {glass_panel(x, 108, 272, 384, 20)}
+            <circle cx="{x + 28}" cy="140" r="5" fill="{color}"/>
+            <text class="sans" x="{x + 42}" y="145" fill="{color}" font-size="14" font-weight="700">{title}</text>
+            {''.join(chips)}
             """
         )
     body = f"""
-      {corner_ticks(width, height)}
-      <text class="mono" x="40" y="42" fill="{CYAN}" font-size="12" letter-spacing="2.4">03 / FIELD ARSENAL</text>
-      <text class="sans" x="40" y="72" fill="{INK}" font-size="26" font-weight="700">Tools stay quiet. Findings stay sharp.</text>
+      <text class="sans" x="40" y="48" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">FIELD ARSENAL</text>
+      <text class="sans" x="40" y="84" fill="{INK}" font-size="28" font-weight="700">Tools stay quiet. Findings stay sharp.</text>
       {''.join(cols)}
     """
     return wrap_svg(
@@ -486,80 +495,84 @@ def arsenal_svg() -> str:
 
 
 def telemetry_svg(data: dict) -> str:
-    width, height = 1200, 548
+    width, height = 1200, 612
+    extra = """
+    <clipPath id="teleAvatar">
+      <rect x="1048" y="36" width="72" height="72" rx="22"/>
+    </clipPath>
+    """
     stats = [
-        ("PUBLIC REPOS", str(data["public_repos"]), "ON GITHUB"),
-        ("REPO STARS", str(data["stars"]), "RECEIVED"),
-        ("FOLLOWERS", str(data["followers"]), "GITHUB"),
-        ("THM STREAK", "365d", "TRYHACKME"),
+        ("Public repos", str(data["public_repos"]), "On GitHub"),
+        ("Repo stars", str(data["stars"]), "Received"),
+        ("Followers", str(data["followers"]), "GitHub"),
+        ("THM streak", "365d", "TryHackMe"),
     ]
     tiles = []
     for index, (label, value, sub) in enumerate(stats):
         x = 36 + index * 288
         tiles.append(
             f"""
-            <g transform="translate({x},88)">
-              <rect width="272" height="108" rx="14" fill="{CARD}" stroke="{BORDER_2}"/>
-              <text class="mono" x="18" y="28" fill="{DIM}" font-size="12" letter-spacing="1.4">{label}</text>
-              <text class="sans" x="18" y="70" fill="{INK}" font-size="36" font-weight="700">{xml(value)}</text>
-              <text class="mono" x="18" y="94" fill="{CYAN}" font-size="11">{sub}</text>
-            </g>
+            {glass_panel(x, 124, 272, 118, 20)}
+            <text class="sans" x="{x + 20}" y="156" fill="{DIM}" font-size="13">{label}</text>
+            <text class="sans" x="{x + 20}" y="200" fill="{INK}" font-size="36" font-weight="700">{xml(value)}</text>
+            <text class="sans" x="{x + 20}" y="224" fill="{CYAN}" font-size="13">{sub}</text>
             """
         )
 
     lang_rows = []
-    bar_x = 36
-    bar_y = 248
-    bar_w = 700
+    bar_x = 56
+    bar_y = 292
+    bar_w = 680
     cursor = 0.0
     legend = []
     for index, (name, pct) in enumerate(data["languages"][:6]):
         color = LANG_COLORS.get(name, DIM)
         seg_w = max(8.0, bar_w * (pct / 100.0))
         lang_rows.append(
-            f'<rect x="{bar_x + cursor:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="16" fill="{color}"/>'
+            f'<rect x="{bar_x + cursor:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="14" fill="{color}"/>'
         )
         legend.append(
-            f'<g transform="translate({36 + (index % 3) * 230},{286 + (index // 3) * 28})">'
-            f'<rect width="10" height="10" rx="2" fill="{color}"/>'
-            f'<text class="mono" x="18" y="10" fill="{MUTED}" font-size="12">{xml(name)}  {pct:.1f}%</text>'
+            f'<g transform="translate({56 + (index % 3) * 220},{328 + (index // 3) * 28})">'
+            f'<rect width="10" height="10" rx="3" fill="{color}"/>'
+            f'<text class="sans" x="18" y="10" fill="{MUTED}" font-size="13">{xml(name)}  {pct:.1f}%</text>'
             f"</g>"
         )
         cursor += seg_w
 
     recent_rows = []
     for index, (name, language) in enumerate(data["recent"][:4]):
-        y = 248 + index * 42
+        y = 300 + index * 38
         recent_rows.append(
             f"""
-            <g transform="translate(768,{y})">
-              <rect width="396" height="36" rx="8" fill="{CARD}" stroke="{BORDER}"/>
-              <circle class="pulse" cx="16" cy="18" r="3.5" fill="{EMERALD}" style="animation-delay:{index * 0.2}s"/>
-              <text class="mono" x="30" y="23" fill="{INK}" font-size="13">{xml(name[:28])}</text>
-              <text class="mono" x="380" y="23" text-anchor="end" fill="{DIM}" font-size="12">{xml(language)}</text>
+            <g transform="translate(780,{y})">
+              <rect width="364" height="36" rx="18" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+              <circle class="pulse" cx="18" cy="18" r="3.6" fill="{EMERALD}" style="animation-delay:{index * 0.2}s"/>
+              <text class="sans" x="32" y="23" fill="{INK}" font-size="13">{xml(name[:26])}</text>
+              <text class="sans" x="346" y="23" text-anchor="end" fill="{DIM}" font-size="12">{xml(language)}</text>
             </g>
             """
         )
 
     body = f"""
-      {corner_ticks(width, height)}
-      <text class="mono" x="40" y="42" fill="{CYAN}" font-size="12" letter-spacing="2.4">04 / OPERATOR DOSSIER</text>
-      <text class="sans" x="40" y="72" fill="{INK}" font-size="26" font-weight="700">GitHub telemetry and field credentials.</text>
-      {status_pill(1008, 26, "SYNCED")}
+      <text class="sans" x="40" y="52" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">OPERATOR DOSSIER</text>
+      <text class="sans" x="40" y="88" fill="{INK}" font-size="28" font-weight="700">GitHub telemetry and field credentials.</text>
+      {status_pill(860, 48, "Synced")}
+      {portrait(1048, 36, 72, "teleAvatar", 22)}
       {''.join(tiles)}
-      <text class="mono" x="36" y="232" fill="{DIM}" font-size="12" letter-spacing="1.4">TOP LANGUAGES · PUBLIC REPOS</text>
-      <rect x="36" y="248" width="700" height="16" rx="4" fill="{CARD_2}"/>
-      {''.join(lang_rows)}
+      {glass_panel(36, 262, 724, 196, 20)}
+      <text class="sans" x="56" y="286" fill="{DIM}" font-size="13">Top languages · public repos</text>
+      <rect x="56" y="292" width="680" height="14" rx="7" fill="rgba(255,255,255,0.08)"/>
+      <clipPath id="langClip"><rect x="56" y="292" width="680" height="14" rx="7"/></clipPath>
+      <g clip-path="url(#langClip)">{''.join(lang_rows)}</g>
       {''.join(legend)}
-      <text class="mono" x="768" y="232" fill="{DIM}" font-size="12" letter-spacing="1.4">RECENT PUBLIC PUSHES</text>
+      {glass_panel(776, 262, 388, 196, 20)}
+      <text class="sans" x="796" y="286" fill="{DIM}" font-size="13">Recent public pushes</text>
       {''.join(recent_rows)}
-      <g transform="translate(36,430)">
-        <rect width="1128" height="86" rx="14" fill="{CARD}" stroke="{BORDER_2}"/>
-        <text class="mono" x="20" y="32" fill="{AMBER}" font-size="13">CEH v13 AI labs · EC-Council</text>
-        <text class="mono" x="20" y="58" fill="{MUTED}" font-size="13">Google Cybersecurity · Coursera    ·    Microsoft Learn · Entra ID &amp; Sentinel</text>
-        <text class="mono" x="760" y="32" fill="{EMERALD}" font-size="13">STATUS  ACTIVE</text>
-        <text class="mono" x="760" y="58" fill="{DIM}" font-size="13">LAST SYNC  {xml(data["synced_at"])}</text>
-      </g>
+      {glass_panel(36, 478, 1128, 98, 20)}
+      <text class="sans" x="60" y="516" fill="{AMBER}" font-size="15" font-weight="600">CEH v13 AI labs · EC-Council</text>
+      <text class="sans" x="60" y="546" fill="{MUTED}" font-size="14">Google Cybersecurity · Coursera    ·    Microsoft Learn · Entra ID &amp; Sentinel</text>
+      <text class="sans" x="820" y="516" fill="{EMERALD}" font-size="15" font-weight="600">Status  Active</text>
+      <text class="sans" x="820" y="546" fill="{DIM}" font-size="14">Last sync  {xml(data["synced_at"])}</text>
     """
     return wrap_svg(
         width,
@@ -567,27 +580,19 @@ def telemetry_svg(data: dict) -> str:
         "Sunil Bishnoi operator dossier and GitHub telemetry",
         f"Live GitHub telemetry: {data['public_repos']} public repositories, {data['stars']} stars, {data['followers']} followers. Last synced {data['synced_at']}.",
         body,
+        extra,
     )
 
 
 def connect_svg() -> str:
-    width, height = 1200, 248
+    width, height = 1200, 280
     body = f"""
-      {corner_ticks(width, height)}
-      <text class="mono" x="40" y="42" fill="{CYAN}" font-size="12" letter-spacing="2.4">05 / OPEN CHANNEL</text>
-      {status_pill(1008, 26, "OPEN")}
-      <text class="serif" x="40" y="112" fill="{INK}" font-size="40" font-style="italic">Less noise, more signal.</text>
-      <text class="sans" x="40" y="156" fill="{MUTED}" font-size="18">Open to security engineering, SOC, and cloud security collaborations.</text>
-      <text class="mono" x="40" y="198" fill="{DIM}" font-size="13">sunilbishnoi.in   ·   resume.sunilbishnoi.in   ·   github.com/sunilkbishnoi</text>
-      <g transform="translate(980,118)">
-        <circle r="54" fill="none" stroke="{BORDER_2}"/>
-        <circle r="34" fill="none" stroke="{BORDER}"/>
-        <g>
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
-          <line x1="0" y1="0" x2="0" y2="-54" stroke="{EMERALD}" stroke-width="1.6"/>
-        </g>
-        <circle class="pulse" r="4" fill="{EMERALD}"/>
-      </g>
+      {glass_panel(28, 28, 1144, 224, 24)}
+      <text class="sans" x="64" y="78" fill="{CYAN}" font-size="13" font-weight="600" letter-spacing="1.8">OPEN CHANNEL</text>
+      {status_pill(980, 52, "Open")}
+      <text class="serif" x="64" y="140" fill="{INK}" font-size="40" font-style="italic">Less noise, more signal.</text>
+      <text class="sans" x="64" y="180" fill="{MUTED}" font-size="18">Open to security engineering, SOC, and cloud security collaborations.</text>
+      <text class="sans" x="64" y="216" fill="{DIM}" font-size="14">sunilbishnoi.in   ·   resume.sunilbishnoi.in   ·   github.com/sunilkbishnoi</text>
     """
     return wrap_svg(
         width,
@@ -607,6 +612,8 @@ def write_svg(name: str, content: str) -> Path:
 
 
 def main() -> None:
+    global AVATAR_B64
+    AVATAR_B64 = ensure_avatar()
     telemetry = fetch_telemetry()
     outputs = {
         "hero.svg": hero_svg(),

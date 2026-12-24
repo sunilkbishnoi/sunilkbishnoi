@@ -16,9 +16,9 @@
 | :--- | :--- | :--- |
 | [**GhostShell-Baby**](https://github.com/sunilkbishnoi/GhostShell-Baby) | Python cyber-operations learning environment that simulates digital intrusion scenarios in an ethical lab | [Repo](https://github.com/sunilkbishnoi/GhostShell-Baby) |
 | [**site-privacy-guard**](https://github.com/sunilkbishnoi/site-privacy-guard) | Browser privacy guard and extension for tightening site-level tracking exposure | [Extension](https://extension.sunilbishnoi.in/) |
-| [**deep-scan-sight**](https://github.com/sunilkbishnoi/deep-scan-sight) | TypeScript security scanning and reconnaissance tool | [Repo](https://github.com/sunilkbishnoi/deep-scan-sight) |
+| [**Tauros**](https://github.com/sunilkbishnoi/Tauros) | TypeScript market dashboard demo with live quotes and a React interface | [Live](https://tauros-flax.vercel.app) |
 | [**Stream-UPI-goal-updater**](https://github.com/sunilkbishnoi/Stream-UPI-goal-updater) | Real-time Freecharge UPI donation tracker and browser extension for streamers | [Repo](https://github.com/sunilkbishnoi/Stream-UPI-goal-updater) |
-| [**vadodara-bus**](https://github.com/sunilkbishnoi/vadodara-bus) | Bilingual Vadodara bus routes and compass tracking for web and Android | [Live](https://vadodara-ebus.vercel.app) |
+| [**Vadodara Bus**](https://vadodara-ebus.vercel.app) | Bilingual Vadodara bus routes and compass tracking for web and Android | [Live](https://vadodara-ebus.vercel.app) |
 | [**bishnoisunil**](https://github.com/sunilkbishnoi/bishnoisunil) | Personal cybersecurity portfolio | [Site](https://sunilbishnoi.in) |
 
 <details>
