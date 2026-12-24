@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SB monogram">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fff7ed"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b00"/>
+      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#ea580c" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#tile)" stroke="url(#rim)" stroke-width="2.4" filter="url(#soft)"/>
+  <rect x="6" y="5.2" width="52" height="20" rx="10" fill="url(#shine)"/>
+  <path d="M22.74 41.91Q18.89 41.91 16.6 40.15Q14.3 38.38 14.22 34.99H18.47Q18.58 36.61 19.76 37.42Q20.94 38.22 22.7 38.22Q24.45 38.22 25.51 37.47Q26.58 36.72 26.58 35.51Q26.58 34.4 25.61 33.82Q24.65 33.23 22.9 32.8L20.55 32.21Q17.85 31.56 16.32 30.15Q14.79 28.74 14.79 26.42Q14.79 24.49 15.83 23.04Q16.86 21.6 18.67 20.8Q20.48 20 22.8 20Q25.16 20 26.92 20.8Q28.68 21.61 29.67 23.05Q30.66 24.49 30.68 26.36H26.46Q26.35 25.08 25.37 24.37Q24.39 23.67 22.76 23.67Q21.08 23.67 20.18 24.37Q19.27 25.06 19.27 26.13Q19.27 27.32 20.29 27.91Q21.31 28.49 22.67 28.82L24.6 29.3Q26.39 29.71 27.84 30.49Q29.28 31.27 30.13 32.51Q30.97 33.75 30.97 35.53Q30.97 38.44 28.8 40.18Q26.63 41.91 22.74 41.91Z" fill="url(#mark)"/>
+  <path d="M33.55 41.6V20.28H42Q45.51 20.28 47.27 21.83Q49.04 23.37 49.04 25.76Q49.04 27.65 47.95 28.81Q46.85 29.97 45.21 30.34V30.55Q46.41 30.61 47.47 31.24Q48.54 31.87 49.2 33.01Q49.87 34.15 49.87 35.72Q49.87 37.41 49.04 38.74Q48.21 40.07 46.58 40.83Q44.95 41.6 42.54 41.6ZM37.91 38.01H41.69Q43.62 38.01 44.5 37.26Q45.38 36.52 45.38 35.3Q45.38 33.97 44.41 33.1Q43.45 32.23 41.8 32.23H37.91ZM37.91 29.24H41.36Q42.76 29.24 43.69 28.49Q44.62 27.75 44.62 26.46Q44.62 25.3 43.8 24.57Q42.97 23.84 41.44 23.84H37.91Z" fill="url(#mark)"/>
+</svg>
