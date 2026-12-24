@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="468" viewBox="0 0 1200 468" role="img" aria-labelledby="title desc">
+  <title id="title">Sunil Bishnoi security and engineering toolkit</title>
+  <desc id="desc">Categorized toolkit covering SIEM and defense, offensive VAPT, scripting, and network forensics.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121826"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="scanfade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1a2332" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="1198" height="466" rx="22"/>
+    </clipPath>
+  </defs>
+  <style>
+    
+      .sans { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .pulse { animation: pulse 1.8s ease-in-out infinite; }
+      .blink { animation: blink 1.1s steps(2, end) infinite; }
+      .scan { animation: scan 7.5s linear infinite; }
+      .drift { animation: drift 18s linear infinite; }
+      .bar { animation: bar 3.4s ease-in-out infinite; }
+      .fade { animation: fade 4.8s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.28; }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes scan {
+        0% { transform: translateY(-40px); }
+        100% { transform: translateY(560px); }
+      }
+      @keyframes drift {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-80px); }
+      }
+      @keyframes bar {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      @keyframes fade {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.9; }
+      }
+    
+    
+  </style>
+  <rect width="1200" height="468" rx="22" fill="url(#panel)"/>
+  <rect width="1200" height="468" rx="22" fill="url(#grid)" opacity="0.55"/>
+  <g clip-path="url(#frame)">
+    
+      <path d="M18 30 V18 H30" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><path d="M1182 30 V18 H1170" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><path d="M18 438 V450 H30" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/><path d="M1182 438 V450 H1170" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.7"/>
+      <text class="mono" x="40" y="42" fill="#38bdf8" font-size="12" letter-spacing="2.4">03 / FIELD ARSENAL</text>
+      <text class="sans" x="40" y="72" fill="#e8edf5" font-size="26" font-weight="700">Tools stay quiet. Findings stay sharp.</text>
+      
+            <g>
+              <rect x="36" y="88" width="272" height="348" rx="16" fill="#10151f" stroke="#263042"/>
+              <rect x="36" y="88" width="272" height="4" rx="2" fill="#10b981"/>
+              <circle class="pulse" cx="284" cy="114" r="4" fill="#10b981"/>
+              <text class="mono" x="54" y="118" fill="#10b981" font-size="12" letter-spacing="1.4">SIEM &amp; DEFENSE</text>
+              
+      <g transform="translate(54.0,136.0)">
+        <rect width="58.9" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#10b981"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Splunk</text>
+      </g>
+    
+      <g transform="translate(54.0,172.0)">
+        <rect width="51.8" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#10b981"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Wazuh</text>
+      </g>
+    
+      <g transform="translate(54.0,208.0)">
+        <rect width="37.5" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#10b981"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">EDR</text>
+      </g>
+    
+      <g transform="translate(54.0,244.0)">
+        <rect width="51.8" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#10b981"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Snort</text>
+      </g>
+    
+      <g transform="translate(54.0,280.0)">
+        <rect width="66.1" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#10b981"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">pfSense</text>
+      </g>
+    
+            </g>
+            
+            <g>
+              <rect x="324" y="88" width="272" height="348" rx="16" fill="#10151f" stroke="#263042"/>
+              <rect x="324" y="88" width="272" height="4" rx="2" fill="#f59e0b"/>
+              <circle class="pulse" cx="572" cy="114" r="4" fill="#f59e0b"/>
+              <text class="mono" x="342" y="118" fill="#f59e0b" font-size="12" letter-spacing="1.4">OFFENSIVE &amp; VAPT</text>
+              
+      <g transform="translate(342.0,136.0)">
+        <rect width="87.5" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#f59e0b"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Burp Suite</text>
+      </g>
+    
+      <g transform="translate(342.0,172.0)">
+        <rect width="44.6" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#f59e0b"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Nmap</text>
+      </g>
+    
+      <g transform="translate(342.0,208.0)">
+        <rect width="87.5" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#f59e0b"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Metasploit</text>
+      </g>
+    
+      <g transform="translate(342.0,244.0)">
+        <rect width="80.4" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#f59e0b"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">OWASP ZAP</text>
+      </g>
+    
+      <g transform="translate(342.0,280.0)">
+        <rect width="58.9" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#f59e0b"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Nessus</text>
+      </g>
+    
+      <g transform="translate(342.0,316.0)">
+        <rect width="66.1" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#f59e0b"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">OpenVAS</text>
+      </g>
+    
+      <g transform="translate(342.0,352.0)">
+        <rect width="87.5" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#f59e0b"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Kali Linux</text>
+      </g>
+    
+            </g>
+            
+            <g>
+              <rect x="612" y="88" width="272" height="348" rx="16" fill="#10151f" stroke="#263042"/>
+              <rect x="612" y="88" width="272" height="4" rx="2" fill="#38bdf8"/>
+              <circle class="pulse" cx="860" cy="114" r="4" fill="#38bdf8"/>
+              <text class="mono" x="630" y="118" fill="#38bdf8" font-size="12" letter-spacing="1.4">SCRIPTING &amp; DEV</text>
+              
+      <g transform="translate(630.0,136.0)">
+        <rect width="58.9" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#38bdf8"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Python</text>
+      </g>
+    
+      <g transform="translate(630.0,172.0)">
+        <rect width="44.6" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#38bdf8"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Bash</text>
+      </g>
+    
+      <g transform="translate(630.0,208.0)">
+        <rect width="87.5" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#38bdf8"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">TypeScript</text>
+      </g>
+    
+      <g transform="translate(630.0,244.0)">
+        <rect width="80.4" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#38bdf8"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Linux CLI</text>
+      </g>
+    
+      <g transform="translate(630.0,280.0)">
+        <rect width="37.5" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#38bdf8"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Git</text>
+      </g>
+    
+      <g transform="translate(630.0,316.0)">
+        <rect width="58.9" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#38bdf8"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Docker</text>
+      </g>
+    
+            </g>
+            
+            <g>
+              <rect x="900" y="88" width="272" height="348" rx="16" fill="#10151f" stroke="#263042"/>
+              <rect x="900" y="88" width="272" height="4" rx="2" fill="#7dd3fc"/>
+              <circle class="pulse" cx="1148" cy="114" r="4" fill="#7dd3fc"/>
+              <text class="mono" x="918" y="118" fill="#7dd3fc" font-size="12" letter-spacing="1.4">NETWORK &amp; FORENSICS</text>
+              
+      <g transform="translate(918.0,136.0)">
+        <rect width="80.4" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#7dd3fc"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Wireshark</text>
+      </g>
+    
+      <g transform="translate(918.0,172.0)">
+        <rect width="66.1" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#7dd3fc"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Autopsy</text>
+      </g>
+    
+      <g transform="translate(918.0,208.0)">
+        <rect width="87.5" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#7dd3fc"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Volatility</text>
+      </g>
+    
+      <g transform="translate(918.0,244.0)">
+        <rect width="66.1" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#7dd3fc"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Maltego</text>
+      </g>
+    
+      <g transform="translate(918.0,280.0)">
+        <rect width="94.7" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#7dd3fc"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Aircrack-ng</text>
+      </g>
+    
+      <g transform="translate(918.0,316.0)">
+        <rect width="51.8" height="26" rx="7" fill="#10151f" stroke="#263042"/>
+        <rect x="0" y="0" width="3" height="26" rx="1.5" fill="#7dd3fc"/>
+        <text class="mono" x="12" y="17.5" fill="#e8edf5" font-size="12">Hydra</text>
+      </g>
+    
+            </g>
+            
+    
+    <rect class="scan" x="0" y="0" width="1200" height="36" fill="url(#scanfade)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="466" rx="22" fill="none" stroke="#263042" stroke-width="1.5"/>
+</svg>
