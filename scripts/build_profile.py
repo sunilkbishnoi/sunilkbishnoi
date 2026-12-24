@@ -52,25 +52,27 @@ FALLBACK = {
     "source": "fallback snapshot",
 }
 
-BG = "#04060c"
-GLASS = "#0b1120"
-INK = "#f7fbff"
-MUTED = "#c5d0e0"
-DIM = "#8ea0b8"
-EMERALD = "#00f5d4"
-CYAN = "#38bdf8"
-AQUA = "#22d3ee"
-INDIGO = "#818cf8"
-AMBER = "#f59e0b"
+BG = "#ffffff"
+GLASS = "#ffffff"
+INK = "#0f172a"
+MUTED = "#334155"
+DIM = "#475569"
+EMERALD = "#ea580c"
+CYAN = "#f97316"
+AQUA = "#fb923c"
+INDIGO = "#d97706"
+AMBER = "#d97706"
+PEACH = "#fdba74"
+TANGERINE = "#ff6b00"
 
 LANG_COLORS = {
-    "JavaScript": AMBER,
-    "TypeScript": CYAN,
-    "HTML": EMERALD,
-    "CSS": AQUA,
-    "Python": "#34d399",
-    "Kotlin": INDIGO,
-    "Other": DIM,
+    "JavaScript": "#ea580c",
+    "TypeScript": "#f97316",
+    "HTML": "#fb923c",
+    "CSS": "#d97706",
+    "Python": "#c2410c",
+    "Kotlin": "#fdba74",
+    "Other": "#94a3b8",
 }
 
 AVATAR_B64 = ""
@@ -285,37 +287,43 @@ def shared_css() -> str:
 
 def glass_defs(width: int, height: int) -> str:
     return f"""
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fff7ed"/>
+    </linearGradient>
     <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="22%" stop-color="#38bdf8" stop-opacity="0.42"/>
-      <stop offset="48%" stop-color="#818cf8" stop-opacity="0.18"/>
-      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.38"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#f97316" stop-opacity="0.35"/>
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#fdba74" stop-opacity="0.55"/>
     </linearGradient>
     <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#00f5d4"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
+      <stop offset="0%" stop-color="#ff6b00"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f97316"/>
     </linearGradient>
     <linearGradient id="titleGlow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="55%" stop-color="#00f5d4"/>
-      <stop offset="100%" stop-color="#818cf8"/>
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
     <linearGradient id="barShine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <filter id="aurora" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="26"/>
+      <feGaussianBlur stdDeviation="28"/>
     </filter>
     <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#ea580c" flood-opacity="0.12"/>
     </filter>
     <clipPath id="frame">
       <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="28"/>
@@ -336,13 +344,13 @@ def wrap_svg(width: int, height: int, title: str, desc: str, body: str, extra_de
     {FONT_CSS}
     {shared_css()}
   </style>
-  <rect width="{width}" height="{height}" rx="28" fill="{BG}"/>
+  <rect width="{width}" height="{height}" rx="28" fill="url(#canvas)"/>
   <g clip-path="url(#frame)">
     <g filter="url(#aurora)">
-      <ellipse class="orb-a" cx="90" cy="40" rx="210" ry="120" fill="{EMERALD}" opacity="0.55"/>
-      <ellipse class="orb-b" cx="1120" cy="70" rx="230" ry="140" fill="{INDIGO}" opacity="0.50"/>
-      <ellipse class="orb-c" cx="640" cy="{height + 10}" rx="280" ry="130" fill="{CYAN}" opacity="0.42"/>
-      <ellipse class="orb-a" cx="980" cy="{height * 0.62:.0f}" rx="160" ry="90" fill="{AQUA}" opacity="0.38"/>
+      <ellipse class="orb-a" cx="90" cy="40" rx="210" ry="120" fill="{TANGERINE}" opacity="0.42"/>
+      <ellipse class="orb-b" cx="1120" cy="70" rx="230" ry="140" fill="{CYAN}" opacity="0.38"/>
+      <ellipse class="orb-c" cx="640" cy="{height + 10}" rx="280" ry="130" fill="{AQUA}" opacity="0.34"/>
+      <ellipse class="orb-a" cx="980" cy="{height * 0.62:.0f}" rx="160" ry="90" fill="{PEACH}" opacity="0.46"/>
     </g>
     {body}
   </g>
@@ -355,14 +363,14 @@ def glass_panel(x: float, y: float, w: float, h: float, rx: float = 18) -> str:
     clip = next_id("glass")
     sheen_h = max(16.0, h * 0.15)
     return f"""
-      <g>
-        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{GLASS}" fill-opacity="0.68"/>
+      <g filter="url(#lift)">
+        <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{GLASS}" fill-opacity="0.74"/>
         <clipPath id="{clip}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}"/></clipPath>
         <g clip-path="url(#{clip})">
           <rect x="{x}" y="{y}" width="{w}" height="{sheen_h:.1f}" fill="url(#topSheen)"/>
         </g>
         <rect x="{x + 0.6}" y="{y + 0.6}" width="{w - 1.2}" height="{h - 1.2}" rx="{rx}" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
-        <rect x="{x + 2.4}" y="{y + 2.4}" width="{w - 4.8}" height="{h - 4.8}" rx="{max(rx - 2, 8)}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="{x + 2.4}" y="{y + 2.4}" width="{w - 4.8}" height="{h - 4.8}" rx="{max(rx - 2, 8)}" fill="none" stroke="rgba(249,115,22,0.16)" stroke-width="1"/>
       </g>
     """
 
@@ -370,10 +378,10 @@ def glass_panel(x: float, y: float, w: float, h: float, rx: float = 18) -> str:
 def pill(x: float, y: float, label: str, accent: str | None = None, glow: bool = False) -> str:
     width = 22 + len(label) * 7.15
     delay = "animation-delay:.2s" if glow else ""
-    stroke = accent or "rgba(255,255,255,0.16)"
+    stroke = accent or "rgba(249,115,22,0.32)"
     return f"""
       <g transform="translate({x:.1f},{y:.1f})" class="{'scan' if glow else ''}" style="{delay}">
-        <rect width="{width:.1f}" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="{stroke}" stroke-opacity="0.55"/>
+        <rect width="{width:.1f}" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="{stroke}" stroke-opacity="0.55"/>
         <text class="sans" x="12" y="19" fill="{INK}" font-size="12.5">{xml(label)}</text>
       </g>
     """
@@ -390,7 +398,7 @@ def icon_badge(x: float, y: float, color: str, kind: str) -> str:
     }
     return f"""
       <g transform="translate({x},{y})" color="{color}">
-        <rect width="36" height="36" rx="12" fill="#0b1120" fill-opacity="0.82" stroke="{color}" stroke-opacity="0.55"/>
+        <rect width="36" height="36" rx="12" fill="#ffffff" fill-opacity="0.86" stroke="{color}" stroke-opacity="0.55"/>
         <g transform="translate(6,6)">{glyphs[kind]}</g>
       </g>
     """
@@ -401,16 +409,16 @@ def portrait(cx: float, cy: float, radius: float, clip_id: str) -> str:
     size = radius * 2
     return f"""
       <g>
-        <circle cx="{cx}" cy="{cy}" r="{radius + 16}" fill="{CYAN}" opacity="0.16" filter="url(#softGlow)"/>
+        <circle cx="{cx}" cy="{cy}" r="{radius + 16}" fill="{CYAN}" opacity="0.22" filter="url(#softGlow)"/>
         <g transform="translate({cx},{cy})">
           <g>
             <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/>
             <circle r="{radius + 10}" fill="none" stroke="url(#prism)" stroke-width="2.6" stroke-dasharray="42 16" opacity="0.95"/>
           </g>
         </g>
-        <circle cx="{cx}" cy="{cy}" r="{radius + 4}" fill="#0b1120" fill-opacity="0.55" stroke="url(#rim)" stroke-width="1.25"/>
+        <circle cx="{cx}" cy="{cy}" r="{radius + 4}" fill="#ffffff" fill-opacity="0.72" stroke="url(#rim)" stroke-width="1.25"/>
         <image href="{href}" xlink:href="{href}" x="{cx - radius}" y="{cy - radius}" width="{size}" height="{size}" clip-path="url(#{clip_id})" preserveAspectRatio="xMidYMid slice"/>
-        <circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.1"/>
+        <circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="rgba(249,115,22,0.35)" stroke-width="1.1"/>
       </g>
     """
 
@@ -425,7 +433,7 @@ def hero_svg() -> str:
     body = f"""
       {glass_panel(24, 24, 1152, 564, 24)}
       <g transform="translate(48,48)">
-        <rect width="292" height="32" rx="16" fill="#0b1120" fill-opacity="0.8" stroke="{EMERALD}" stroke-opacity="0.55"/>
+        <rect width="292" height="32" rx="16" fill="#ffffff" fill-opacity="0.84" stroke="{EMERALD}" stroke-opacity="0.55"/>
         <circle class="pulse" cx="16" cy="16" r="4.4" fill="{EMERALD}"/>
         <text class="mono" x="28" y="21" fill="{INK}" font-size="12">LIVE · INDIANOIL GUJARAT REFINERY</text>
       </g>
@@ -447,9 +455,9 @@ def hero_svg() -> str:
       {glass_panel(748, 304, 396, 252, 20)}
       <text class="mono" x="772" y="336" fill="{CYAN}" font-size="12">SOC SIGNAL · LIVE</text>
       <g transform="translate(848,430)">
-        <circle r="62" fill="none" stroke="rgba(255,255,255,0.10)"/>
-        <circle r="40" fill="none" stroke="rgba(255,255,255,0.10)"/>
-        <circle r="18" fill="none" stroke="rgba(255,255,255,0.10)"/>
+        <circle r="62" fill="none" stroke="rgba(234,88,12,0.22)"/>
+        <circle r="40" fill="none" stroke="rgba(234,88,12,0.18)"/>
+        <circle r="18" fill="none" stroke="rgba(234,88,12,0.16)"/>
         <g>
           <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6.5s" repeatCount="indefinite"/>
           <path d="M0 0 L0 -62 A62 62 0 0 1 40 -47 Z" fill="{EMERALD}" opacity="0.22"/>
@@ -607,7 +615,7 @@ def telemetry_svg(data: dict) -> str:
         recent_rows.append(
             f"""
             <g transform="translate(796,{y})">
-              <rect width="348" height="32" rx="16" fill="#0b1120" fill-opacity="0.78" stroke="rgba(255,255,255,0.14)"/>
+              <rect width="348" height="32" rx="16" fill="#ffffff" fill-opacity="0.84" stroke="rgba(249,115,22,0.28)"/>
               <circle class="pulse" cx="16" cy="16" r="3.4" fill="{EMERALD}" style="animation-delay:{index * 0.2}s"/>
               <text class="sans" x="30" y="21" fill="{INK}" font-size="13">{xml(name[:24])}</text>
               <text class="sans" x="332" y="21" text-anchor="end" fill="{DIM}" font-size="12">{xml(language)}</text>
@@ -620,7 +628,7 @@ def telemetry_svg(data: dict) -> str:
       <text class="mono" x="40" y="50" fill="{CYAN}" font-size="13">OPERATOR DOSSIER</text>
       <text class="sans" x="40" y="88" fill="{INK}" font-size="28" font-weight="700">GitHub telemetry and field credentials.</text>
       <g transform="translate(900,42)">
-        <rect width="108" height="30" rx="15" fill="#0b1120" fill-opacity="0.8" stroke="{EMERALD}" stroke-opacity="0.5"/>
+        <rect width="108" height="30" rx="15" fill="#ffffff" fill-opacity="0.86" stroke="{EMERALD}" stroke-opacity="0.5"/>
         <circle class="pulse" cx="16" cy="15" r="4" fill="{EMERALD}"/>
         <text class="sans" x="28" y="20" fill="{INK}" font-size="13">Synced</text>
       </g>
@@ -628,7 +636,7 @@ def telemetry_svg(data: dict) -> str:
       {''.join(tiles)}
       {glass_panel(36, 262, 724, 196, 20)}
       <text class="sans" x="56" y="294" fill="{DIM}" font-size="13">Top languages · public repos</text>
-      <rect x="56" y="318" width="680" height="14" rx="7" fill="rgba(255,255,255,0.08)"/>
+      <rect x="56" y="318" width="680" height="14" rx="7" fill="rgba(15,23,42,0.08)"/>
       <g clip-path="url(#langBar)">
         {''.join(lang_rows)}
         <rect class="shimmer" x="56" y="318" width="90" height="14" fill="url(#barShine)"/>
@@ -665,7 +673,7 @@ def connect_svg() -> str:
       {glass_panel(24, 24, 1152, 232, 24)}
       <text class="mono" x="56" y="72" fill="{CYAN}" font-size="13">OPEN CHANNEL</text>
       <g transform="translate(1028,50)">
-        <rect width="96" height="30" rx="15" fill="#0b1120" fill-opacity="0.8" stroke="{EMERALD}" stroke-opacity="0.5"/>
+        <rect width="96" height="30" rx="15" fill="#ffffff" fill-opacity="0.86" stroke="{EMERALD}" stroke-opacity="0.5"/>
         <circle class="pulse" cx="16" cy="15" r="4" fill="{EMERALD}"/>
         <text class="sans" x="28" y="20" fill="{INK}" font-size="13">Open</text>
       </g>
@@ -691,9 +699,9 @@ def button_svg(label: str, accent: str) -> str:
 <svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height}" viewBox="0 0 {width:.0f} {height}" role="img" aria-label="{xml(label)}">
   <defs>
     <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#f97316" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fdba74" stop-opacity="0.55"/>
     </linearGradient>
     <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
@@ -704,11 +712,11 @@ def button_svg(label: str, accent: str) -> str:
     @font-face{{font-family:SBSans;font-weight:700;src:url(data:font/ttf;base64,{bold}) format('truetype');}}
     .sans{{font-family:SBSans, Inter, 'Segoe UI', Helvetica, Arial, sans-serif;}}
   </style>
-  <rect x="1" y="1" width="{width - 2:.0f}" height="40" rx="20" fill="#0b1120" fill-opacity="0.88"/>
+  <rect x="1" y="1" width="{width - 2:.0f}" height="40" rx="20" fill="#ffffff" fill-opacity="0.92"/>
   <rect x="1" y="1" width="{width - 2:.0f}" height="12" rx="20" fill="url(#topSheen)"/>
-  <rect x="1.2" y="1.2" width="{width - 2.4:.0f}" height="39.6" rx="19.5" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
+  <rect x="1.2" y="1.2" width="{width - 2.4:.0f}" height="39.6" rx="19.5" fill="none" stroke="rgba(249,115,22,0.42)" stroke-width="1.25"/>
   <circle cx="18" cy="21" r="4" fill="{accent}"/>
-  <text class="sans" x="30" y="26.5" fill="#f7fbff" font-size="14" font-weight="700">{xml(label)}</text>
+  <text class="sans" x="30" y="26.5" fill="#0f172a" font-size="14" font-weight="700">{xml(label)}</text>
 </svg>
 """
 

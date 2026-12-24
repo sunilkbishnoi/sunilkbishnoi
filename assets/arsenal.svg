@@ -4,37 +4,43 @@
   <desc id="desc">Categorized liquid-glass toolkit covering SIEM, VAPT, scripting, and network forensics.</desc>
   <defs>
     
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fff7ed"/>
+    </linearGradient>
     <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="22%" stop-color="#38bdf8" stop-opacity="0.42"/>
-      <stop offset="48%" stop-color="#818cf8" stop-opacity="0.18"/>
-      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.38"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#f97316" stop-opacity="0.35"/>
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#fdba74" stop-opacity="0.55"/>
     </linearGradient>
     <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#00f5d4"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
+      <stop offset="0%" stop-color="#ff6b00"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f97316"/>
     </linearGradient>
     <linearGradient id="titleGlow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="55%" stop-color="#00f5d4"/>
-      <stop offset="100%" stop-color="#818cf8"/>
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
     <linearGradient id="barShine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <filter id="aurora" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="26"/>
+      <feGaussianBlur stdDeviation="28"/>
     </filter>
     <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#ea580c" flood-opacity="0.12"/>
     </filter>
     <clipPath id="frame">
       <rect x="1" y="1" width="1198" height="546" rx="28"/>
@@ -65,209 +71,209 @@
       @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
     
   </style>
-  <rect width="1200" height="548" rx="28" fill="#04060c"/>
+  <rect width="1200" height="548" rx="28" fill="url(#canvas)"/>
   <g clip-path="url(#frame)">
     <g filter="url(#aurora)">
-      <ellipse class="orb-a" cx="90" cy="40" rx="210" ry="120" fill="#00f5d4" opacity="0.55"/>
-      <ellipse class="orb-b" cx="1120" cy="70" rx="230" ry="140" fill="#818cf8" opacity="0.50"/>
-      <ellipse class="orb-c" cx="640" cy="558" rx="280" ry="130" fill="#38bdf8" opacity="0.42"/>
-      <ellipse class="orb-a" cx="980" cy="340" rx="160" ry="90" fill="#22d3ee" opacity="0.38"/>
+      <ellipse class="orb-a" cx="90" cy="40" rx="210" ry="120" fill="#ff6b00" opacity="0.42"/>
+      <ellipse class="orb-b" cx="1120" cy="70" rx="230" ry="140" fill="#f97316" opacity="0.38"/>
+      <ellipse class="orb-c" cx="640" cy="558" rx="280" ry="130" fill="#fb923c" opacity="0.34"/>
+      <ellipse class="orb-a" cx="980" cy="340" rx="160" ry="90" fill="#fdba74" opacity="0.46"/>
     </g>
     
-      <text class="mono" x="40" y="46" fill="#38bdf8" font-size="13">FIELD ARSENAL</text>
-      <text class="sans" x="40" y="84" fill="#f7fbff" font-size="28" font-weight="700">Tools stay quiet. Findings stay sharp.</text>
+      <text class="mono" x="40" y="46" fill="#f97316" font-size="13">FIELD ARSENAL</text>
+      <text class="sans" x="40" y="84" fill="#0f172a" font-size="28" font-weight="700">Tools stay quiet. Findings stay sharp.</text>
       
             
-      <g>
-        <rect x="36" y="112" width="272" height="400" rx="20" fill="#0b1120" fill-opacity="0.68"/>
+      <g filter="url(#lift)">
+        <rect x="36" y="112" width="272" height="400" rx="20" fill="#ffffff" fill-opacity="0.74"/>
         <clipPath id="glass7"><rect x="36" y="112" width="272" height="400" rx="20"/></clipPath>
         <g clip-path="url(#glass7)">
           <rect x="36" y="112" width="272" height="60.0" fill="url(#topSheen)"/>
         </g>
         <rect x="36.6" y="112.6" width="270.8" height="398.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
-        <rect x="38.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="38.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(249,115,22,0.16)" stroke-width="1"/>
       </g>
     
-            <rect x="36" y="112" width="6" height="400" rx="3" fill="#00f5d4" opacity="0.85"/>
+            <rect x="36" y="112" width="6" height="400" rx="3" fill="#ea580c" opacity="0.85"/>
             
-      <g transform="translate(56,132)" color="#00f5d4">
-        <rect width="36" height="36" rx="12" fill="#0b1120" fill-opacity="0.82" stroke="#00f5d4" stroke-opacity="0.55"/>
+      <g transform="translate(56,132)" color="#ea580c">
+        <rect width="36" height="36" rx="12" fill="#ffffff" fill-opacity="0.86" stroke="#ea580c" stroke-opacity="0.55"/>
         <g transform="translate(6,6)"><path d="M12 3.2 19 6v5.1c0 4.3-2.9 7.3-7 8.7-4.1-1.4-7-4.4-7-8.7V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/></g>
       </g>
     
-            <text class="sans" x="102" y="156" fill="#00f5d4" font-size="14" font-weight="700">SIEM &amp; Defense</text>
+            <text class="sans" x="102" y="156" fill="#ea580c" font-size="14" font-weight="700">SIEM &amp; Defense</text>
             
       <g transform="translate(54.0,196.0)" class="scan" style="animation-delay:.2s">
-        <rect width="64.9" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#00f5d4" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Splunk</text>
+        <rect width="64.9" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#ea580c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Splunk</text>
       </g>
     
       <g transform="translate(54.0,238.0)" class="" style="">
-        <rect width="57.8" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#00f5d4" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Wazuh</text>
+        <rect width="57.8" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#ea580c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Wazuh</text>
       </g>
     
       <g transform="translate(54.0,280.0)" class="scan" style="animation-delay:.2s">
-        <rect width="43.5" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#00f5d4" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">EDR</text>
+        <rect width="43.5" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#ea580c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">EDR</text>
       </g>
     
       <g transform="translate(54.0,322.0)" class="" style="">
-        <rect width="57.8" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#00f5d4" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Snort</text>
+        <rect width="57.8" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#ea580c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Snort</text>
       </g>
     
       <g transform="translate(54.0,364.0)" class="scan" style="animation-delay:.2s">
-        <rect width="72.1" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#00f5d4" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">pfSense</text>
+        <rect width="72.1" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#ea580c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">pfSense</text>
       </g>
     
             
             
-      <g>
-        <rect x="324" y="112" width="272" height="400" rx="20" fill="#0b1120" fill-opacity="0.68"/>
+      <g filter="url(#lift)">
+        <rect x="324" y="112" width="272" height="400" rx="20" fill="#ffffff" fill-opacity="0.74"/>
         <clipPath id="glass8"><rect x="324" y="112" width="272" height="400" rx="20"/></clipPath>
         <g clip-path="url(#glass8)">
           <rect x="324" y="112" width="272" height="60.0" fill="url(#topSheen)"/>
         </g>
         <rect x="324.6" y="112.6" width="270.8" height="398.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
-        <rect x="326.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="326.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(249,115,22,0.16)" stroke-width="1"/>
       </g>
     
-            <rect x="324" y="112" width="6" height="400" rx="3" fill="#f59e0b" opacity="0.85"/>
+            <rect x="324" y="112" width="6" height="400" rx="3" fill="#d97706" opacity="0.85"/>
             
-      <g transform="translate(344,132)" color="#f59e0b">
-        <rect width="36" height="36" rx="12" fill="#0b1120" fill-opacity="0.82" stroke="#f59e0b" stroke-opacity="0.55"/>
+      <g transform="translate(344,132)" color="#d97706">
+        <rect width="36" height="36" rx="12" fill="#ffffff" fill-opacity="0.86" stroke="#d97706" stroke-opacity="0.55"/>
         <g transform="translate(6,6)"><circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2.8v3.1M12 18.1v3.1M2.8 12h3.1M18.1 12h3.1" stroke="currentColor" stroke-width="1.7"/></g>
       </g>
     
-            <text class="sans" x="390" y="156" fill="#f59e0b" font-size="14" font-weight="700">Offensive &amp; VAPT</text>
+            <text class="sans" x="390" y="156" fill="#d97706" font-size="14" font-weight="700">Offensive &amp; VAPT</text>
             
       <g transform="translate(342.0,196.0)" class="scan" style="animation-delay:.2s">
-        <rect width="93.5" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#f59e0b" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Burp Suite</text>
+        <rect width="93.5" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#d97706" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Burp Suite</text>
       </g>
     
       <g transform="translate(342.0,238.0)" class="" style="">
-        <rect width="50.6" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#f59e0b" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Nmap</text>
+        <rect width="50.6" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#d97706" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Nmap</text>
       </g>
     
       <g transform="translate(342.0,280.0)" class="scan" style="animation-delay:.2s">
-        <rect width="93.5" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#f59e0b" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Metasploit</text>
+        <rect width="93.5" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#d97706" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Metasploit</text>
       </g>
     
       <g transform="translate(342.0,322.0)" class="" style="">
-        <rect width="86.4" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#f59e0b" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">OWASP ZAP</text>
+        <rect width="86.4" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#d97706" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">OWASP ZAP</text>
       </g>
     
       <g transform="translate(342.0,364.0)" class="scan" style="animation-delay:.2s">
-        <rect width="64.9" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#f59e0b" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Nessus</text>
+        <rect width="64.9" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#d97706" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Nessus</text>
       </g>
     
       <g transform="translate(342.0,406.0)" class="" style="">
-        <rect width="72.1" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#f59e0b" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">OpenVAS</text>
+        <rect width="72.1" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#d97706" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">OpenVAS</text>
       </g>
     
             
             
-      <g>
-        <rect x="612" y="112" width="272" height="400" rx="20" fill="#0b1120" fill-opacity="0.68"/>
+      <g filter="url(#lift)">
+        <rect x="612" y="112" width="272" height="400" rx="20" fill="#ffffff" fill-opacity="0.74"/>
         <clipPath id="glass9"><rect x="612" y="112" width="272" height="400" rx="20"/></clipPath>
         <g clip-path="url(#glass9)">
           <rect x="612" y="112" width="272" height="60.0" fill="url(#topSheen)"/>
         </g>
         <rect x="612.6" y="112.6" width="270.8" height="398.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
-        <rect x="614.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="614.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(249,115,22,0.16)" stroke-width="1"/>
       </g>
     
-            <rect x="612" y="112" width="6" height="400" rx="3" fill="#38bdf8" opacity="0.85"/>
+            <rect x="612" y="112" width="6" height="400" rx="3" fill="#f97316" opacity="0.85"/>
             
-      <g transform="translate(632,132)" color="#38bdf8">
-        <rect width="36" height="36" rx="12" fill="#0b1120" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.55"/>
+      <g transform="translate(632,132)" color="#f97316">
+        <rect width="36" height="36" rx="12" fill="#ffffff" fill-opacity="0.86" stroke="#f97316" stroke-opacity="0.55"/>
         <g transform="translate(6,6)"><rect x="3.4" y="5" width="17.2" height="14" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7 10 2.6 2.2L7 14.4M12.2 14.6h4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
       </g>
     
-            <text class="sans" x="678" y="156" fill="#38bdf8" font-size="14" font-weight="700">Scripting &amp; Dev</text>
+            <text class="sans" x="678" y="156" fill="#f97316" font-size="14" font-weight="700">Scripting &amp; Dev</text>
             
       <g transform="translate(630.0,196.0)" class="scan" style="animation-delay:.2s">
-        <rect width="64.9" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Python</text>
+        <rect width="64.9" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#f97316" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Python</text>
       </g>
     
       <g transform="translate(630.0,238.0)" class="" style="">
-        <rect width="50.6" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Bash</text>
+        <rect width="50.6" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#f97316" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Bash</text>
       </g>
     
       <g transform="translate(630.0,280.0)" class="scan" style="animation-delay:.2s">
-        <rect width="93.5" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">TypeScript</text>
+        <rect width="93.5" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#f97316" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">TypeScript</text>
       </g>
     
       <g transform="translate(630.0,322.0)" class="" style="">
-        <rect width="86.4" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Linux CLI</text>
+        <rect width="86.4" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#f97316" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Linux CLI</text>
       </g>
     
       <g transform="translate(630.0,364.0)" class="scan" style="animation-delay:.2s">
-        <rect width="43.5" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Git</text>
+        <rect width="43.5" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#f97316" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Git</text>
       </g>
     
       <g transform="translate(630.0,406.0)" class="" style="">
-        <rect width="64.9" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Docker</text>
+        <rect width="64.9" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#f97316" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Docker</text>
       </g>
     
             
             
-      <g>
-        <rect x="900" y="112" width="272" height="400" rx="20" fill="#0b1120" fill-opacity="0.68"/>
+      <g filter="url(#lift)">
+        <rect x="900" y="112" width="272" height="400" rx="20" fill="#ffffff" fill-opacity="0.74"/>
         <clipPath id="glass10"><rect x="900" y="112" width="272" height="400" rx="20"/></clipPath>
         <g clip-path="url(#glass10)">
           <rect x="900" y="112" width="272" height="60.0" fill="url(#topSheen)"/>
         </g>
         <rect x="900.6" y="112.6" width="270.8" height="398.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.25"/>
-        <rect x="902.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="902.4" y="114.4" width="267.2" height="395.2" rx="18" fill="none" stroke="rgba(249,115,22,0.16)" stroke-width="1"/>
       </g>
     
-            <rect x="900" y="112" width="6" height="400" rx="3" fill="#22d3ee" opacity="0.85"/>
+            <rect x="900" y="112" width="6" height="400" rx="3" fill="#fb923c" opacity="0.85"/>
             
-      <g transform="translate(920,132)" color="#22d3ee">
-        <rect width="36" height="36" rx="12" fill="#0b1120" fill-opacity="0.82" stroke="#22d3ee" stroke-opacity="0.55"/>
+      <g transform="translate(920,132)" color="#fb923c">
+        <rect width="36" height="36" rx="12" fill="#ffffff" fill-opacity="0.86" stroke="#fb923c" stroke-opacity="0.55"/>
         <g transform="translate(6,6)"><path d="M3 12c2.2-4.4 4.2-4.4 6.4 0s4.2 4.4 6.4 0 4.2-4.4 6.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
       </g>
     
-            <text class="sans" x="966" y="156" fill="#22d3ee" font-size="14" font-weight="700">Network &amp; Forensics</text>
+            <text class="sans" x="966" y="156" fill="#fb923c" font-size="14" font-weight="700">Network &amp; Forensics</text>
             
       <g transform="translate(918.0,196.0)" class="scan" style="animation-delay:.2s">
-        <rect width="86.4" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#22d3ee" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Wireshark</text>
+        <rect width="86.4" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#fb923c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Wireshark</text>
       </g>
     
       <g transform="translate(918.0,238.0)" class="" style="">
-        <rect width="72.1" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#22d3ee" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Autopsy</text>
+        <rect width="72.1" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#fb923c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Autopsy</text>
       </g>
     
       <g transform="translate(918.0,280.0)" class="scan" style="animation-delay:.2s">
-        <rect width="93.5" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#22d3ee" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Volatility</text>
+        <rect width="93.5" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#fb923c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Volatility</text>
       </g>
     
       <g transform="translate(918.0,322.0)" class="" style="">
-        <rect width="72.1" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#22d3ee" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Maltego</text>
+        <rect width="72.1" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#fb923c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Maltego</text>
       </g>
     
       <g transform="translate(918.0,364.0)" class="scan" style="animation-delay:.2s">
-        <rect width="100.7" height="28" rx="14" fill="#0b1120" fill-opacity="0.78" stroke="#22d3ee" stroke-opacity="0.55"/>
-        <text class="sans" x="12" y="19" fill="#f7fbff" font-size="12.5">Aircrack-ng</text>
+        <rect width="100.7" height="28" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#fb923c" stroke-opacity="0.55"/>
+        <text class="sans" x="12" y="19" fill="#0f172a" font-size="12.5">Aircrack-ng</text>
       </g>
     
             
