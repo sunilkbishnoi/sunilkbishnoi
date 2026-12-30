@@ -1,7 +1,7 @@
 {
   "public_repos": 36,
-  "stars": 27,
-  "followers": 17,
+  "stars": 38,
+  "followers": 24,
   "languages": [
     [
       "JavaScript",
@@ -30,22 +30,22 @@
   ],
   "recent": [
     [
+      "TVA-Tool",
+      "TypeScript"
+    ],
+    [
+      "updated-resume",
+      "TypeScript"
+    ],
+    [
+      "social-media-hub",
+      "TypeScript"
+    ],
+    [
       "my-portfolio",
-      "TypeScript"
-    ],
-    [
-      "subdomain",
-      "HTML"
-    ],
-    [
-      "Stream-UPI-goal-updater",
-      "TypeScript"
-    ],
-    [
-      "Tauros",
       "TypeScript"
     ]
   ],
   "source": "live GitHub API",
-  "synced_at": "30 Dec 2026 · 04:40 IST"
+  "synced_at": "31 Dec 2026 · 04:50 IST"
 }
