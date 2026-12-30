@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sunil Kumar Bishnoi · Network, Data Center &amp; IAM</title>
+    <meta
+      name="description"
+      content="Sunil Kumar Bishnoi — cybersecurity and infrastructure. Network, Data Center, and IAM at IndianOil Gujarat Refinery, based in Vadodara, India."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #334155;
+        --dim: #475569;
+        --label: #9a3412;
+        --orange: #ea580c;
+        --deep: #c2410c;
+        --porcelain: #fff7ed;
+        --glass: rgba(255, 255, 255, 0.78);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: Inter, "Segoe UI", system-ui, sans-serif;
+        background:
+          radial-gradient(900px 420px at 8% -10%, rgba(255, 107, 0, 0.28), transparent 60%),
+          radial-gradient(820px 380px at 100% 0%, rgba(234, 88, 12, 0.22), transparent 58%),
+          radial-gradient(700px 360px at 50% 110%, rgba(251, 146, 60, 0.2), transparent 62%),
+          linear-gradient(180deg, #ffffff 0%, var(--porcelain) 100%);
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 48px;
+      }
+
+      .glass {
+        background: var(--glass);
+        border: 1px solid rgba(234, 88, 12, 0.28);
+        border-radius: 24px;
+        box-shadow: 0 18px 40px rgba(234, 88, 12, 0.1);
+        backdrop-filter: blur(16px);
+      }
+
+      header.hero {
+        padding: 18px;
+      }
+
+      header.hero img,
+      .card img.full {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 18px 0 8px;
+      }
+
+      .actions img {
+        height: 42px;
+        width: auto;
+      }
+
+      .stack {
+        display: grid;
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      h2 {
+        margin: 8px 0 14px;
+        font-size: 1.25rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(234, 88, 12, 0.16);
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--label);
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      a {
+        color: var(--deep);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      details {
+        padding: 14px 16px;
+      }
+
+      details + details {
+        margin-top: 12px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      details p,
+      details li {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      footer {
+        margin-top: 18px;
+        text-align: center;
+        color: var(--dim);
+        font-size: 0.92rem;
+      }
+
+      footer .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+        margin: 12px 0;
+      }
+
+      @media (max-width: 720px) {
+        .wrap {
+          width: min(1120px, calc(100% - 20px));
+          padding-top: 16px;
+        }
+
+        table,
+        thead,
+        tbody,
+        th,
+        td,
+        tr {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tr {
+          padding: 10px 0;
+          border-bottom: 1px solid rgba(234, 88, 12, 0.16);
+        }
+
+        td {
+          border: 0;
+          padding: 4px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="glass hero">
+        <a href="https://resume.sunilbishnoi.in/">
+          <img
+            src="./assets/hero.svg"
+            alt="Sunil Kumar Bishnoi liquid-glass hero with portrait: cybersecurity and infrastructure, Network Data Center and IAM at IndianOil Gujarat Refinery, formerly cybersecurity intern at iSecurify, based in Vadodara, India."
+          />
+        </a>
+        <nav class="actions" aria-label="Profile links">
+          <a href="https://resume.sunilbishnoi.in/"><img src="./assets/btn-resume.svg" alt="Open Sunil Bishnoi resume" /></a>
+          <a href="https://sunilbishnoi.in"><img src="./assets/btn-portfolio.svg" alt="Open Sunil Bishnoi portfolio" /></a>
+          <a href="https://www.linkedin.com/in/sunilkumarbishnoi"><img src="./assets/btn-linkedin.svg" alt="Open Sunil Bishnoi LinkedIn" /></a>
+          <a href="https://tryhackme.com/p/sunilbishnoi"><img src="./assets/btn-tryhackme.svg" alt="Open Sunil Bishnoi TryHackMe profile" /></a>
+          <a href="https://x.com/_sunilbishnoi_"><img src="./assets/btn-x.svg" alt="Open Sunil Bishnoi on X" /></a>
+          <a href="mailto:contact@sunilbishnoi.in"><img src="./assets/btn-email.svg" alt="Email Sunil Bishnoi" /></a>
+        </nav>
+      </header>
+
+      <section class="stack">
+        <div class="glass card">
+          <img class="full" src="./assets/domains.svg" alt="Four operational domains: Defend with SIEM and incident response, Attack with VAPT, Automate with Python Bash and TypeScript, and Research with a home SOC lab." />
+        </div>
+        <div class="glass card">
+          <img class="full" src="./assets/arsenal.svg" alt="Field arsenal grouped into SIEM and defense, offensive VAPT, scripting and development, and network forensics tools." />
+        </div>
+        <div class="glass card">
+          <img class="full" src="./assets/telemetry.svg" alt="Operator dossier with live GitHub telemetry, top languages, TryHackMe 365-day streak, CEH v13 AI labs, and last synced IST timestamp." />
+        </div>
+
+        <section class="glass card">
+          <h2>Featured Builds &amp; Security Labs</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Build</th>
+                <th>What it does</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/sunilkbishnoi/osint-sleuth"><strong>osint-sleuth</strong></a></td>
+                <td>Python OSINT reconnaissance tool for gathering and organizing public intelligence</td>
+                <td><a href="https://github.com/sunilkbishnoi/osint-sleuth">Repo</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/sunilkbishnoi/GhostShell-Baby"><strong>GhostShell-Baby</strong></a></td>
+                <td>Python cyber-operations learning environment that simulates digital intrusion scenarios in an ethical lab</td>
+                <td><a href="https://github.com/sunilkbishnoi/GhostShell-Baby">Repo</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/sunilkbishnoi/site-privacy-guard"><strong>site-privacy-guard</strong></a></td>
+                <td>Browser privacy guard and extension for tightening site-level tracking exposure</td>
+                <td><a href="https://extension.sunilbishnoi.in/">Extension</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/sunilkbishnoi/thm-activity-planner"><strong>thm-activity-planner</strong></a></td>
+                <td>TryHackMe yearly pixel streak planner with Google Calendar export</td>
+                <td><a href="https://sunilkbishnoi.github.io/thm-activity-planner/">Live</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/sunilkbishnoi/Tauros"><strong>Tauros</strong></a></td>
+                <td>TypeScript market dashboard demo with live quotes and a React interface</td>
+                <td><a href="https://tauros-flax.vercel.app">Live</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/sunilkbishnoi/Stream-UPI-goal-updater"><strong>Stream-UPI-goal-updater</strong></a></td>
+                <td>Real-time Freecharge UPI donation tracker and browser extension for streamers, backed by Supabase</td>
+                <td><a href="https://upigoalupdate-sunil-bishnois-projects.vercel.app">Live</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/sunilkbishnoi/terminal-portfolio"><strong>terminal-portfolio</strong></a></td>
+                <td>Interactive terminal-style portfolio for projects, skills, and security work</td>
+                <td><a href="https://sunilbishnoi-terminal-portfolio.vercel.app/">Live</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://vadodara-ebus.vercel.app"><strong>vadodara-ebus</strong></a></td>
+                <td>Bilingual Vadodara bus routes and compass tracking for web and Android</td>
+                <td><a href="https://vadodara-ebus.vercel.app">Live</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <details class="glass">
+          <summary>Experience, Education &amp; Home SOC Lab</summary>
+          <p><strong>Current — Network, Data Center &amp; IAM</strong><br />IndianOil Corporation Limited · Gujarat Refinery, Vadodara<br />Networking, data center operations, and identity and access management, building toward cloud security.</p>
+          <p><strong>Previous — Cybersecurity Intern</strong><br />iSecurify (under Allianz Cloud Pvt. Ltd.) · Vadodara<br />SIEM monitoring, VAPT, endpoint security, incident response, and cybersecurity R&amp;D.</p>
+          <p><strong>Education</strong><br />B.Tech in Computer Science &amp; Engineering (Cyber Security &amp; Networking), ITM (SLS) Baroda University · 2023–2027 · CGPA 8.23</p>
+          <p><strong>Languages spoken</strong><br />English (Professional) · Hindi (Native) · Gujarati (Fluent)</p>
+          <p><strong>Home SOC Lab</strong><br />Wazuh + Sysmon on Ubuntu and Windows 10. Endpoint agents, log shipping, alert rules, and incident-response playbooks for detection engineering practice.</p>
+        </details>
+
+        <details class="glass">
+          <summary>Certifications, Badges &amp; Labs</summary>
+          <ul>
+            <li>Certified Ethical Hacker (<strong>CEH v13 AI</strong> lab package) — EC-Council · Oct 2026</li>
+            <li>TryHackMe <strong>365-Day Streak</strong> badge · Sep 2026 · Pre Security and SOC Level 1 paths</li>
+            <li>Hack The Box Academy</li>
+            <li>Microsoft Learn — <em>Explore Identity in Microsoft Entra ID</em> and <em>Connect Windows hosts to Microsoft Sentinel</em></li>
+            <li>Coursera — Google Cybersecurity, Introduction to Networking, Linux &amp; SQL</li>
+            <li>Cambridge International — Python</li>
+          </ul>
+          <p><strong>Roadmap</strong><br />SOC L1 → L2 depth · cloud security · continued VAPT reporting · OSCP prep path</p>
+        </details>
+
+        <details class="glass">
+          <summary>Projects, Live Apps &amp; Full Tooling</summary>
+          <p>Live public repo, star, follower, and language numbers refresh in the telemetry card above.</p>
+          <p><strong>Security &amp; OSINT</strong></p>
+          <ul>
+            <li>WebRecon — headers, CORS, TLS, and cookies scanner</li>
+            <li><a href="https://github.com/sunilkbishnoi/osint-sleuth">osint-sleuth</a> — Python OSINT recon tool</li>
+            <li><a href="https://github.com/sunilkbishnoi/GhostShell-Baby">GhostShell-Baby</a> — Python cyber-ops learning lab</li>
+            <li><a href="https://github.com/sunilkbishnoi/PDF-Pass-Cracker">PDF-Pass-Cracker</a> — Python PDF password recovery lab</li>
+            <li><a href="https://github.com/sunilkbishnoi/Privacy-Guardian">Privacy-Guardian</a> — Kotlin Android privacy app</li>
+            <li><a href="https://github.com/sunilkbishnoi/site-privacy-guard">site-privacy-guard</a> — <a href="https://extension.sunilbishnoi.in/">extension.sunilbishnoi.in</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/thm-activity-planner">thm-activity-planner</a> — <a href="https://sunilkbishnoi.github.io/thm-activity-planner/">live planner</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/cryptochain">cryptochain</a></li>
+          </ul>
+          <p><strong>Full-Stack, Web &amp; Infra</strong> — 19 Vercel deployments with a Supabase Postgres backend</p>
+          <ul>
+            <li><a href="https://github.com/sunilkbishnoi/Tauros">Tauros</a> — <a href="https://tauros-flax.vercel.app">tauros-flax.vercel.app</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/Stream-UPI-goal-updater">Stream-UPI-goal-updater</a> — <a href="https://upigoalupdate-sunil-bishnois-projects.vercel.app">live tracker</a> · Supabase-backed</li>
+            <li><a href="https://github.com/sunilkbishnoi/terminal-portfolio">terminal-portfolio</a> — <a href="https://sunilbishnoi-terminal-portfolio.vercel.app/">sunilbishnoi-terminal-portfolio.vercel.app</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/bishnoisunil">bishnoisunil</a> — <a href="https://www.sunilbishnoi.in/">sunilbishnoi.in</a></li>
+            <li>vadodara-ebus — <a href="https://vadodara-ebus.vercel.app">vadodara-ebus.vercel.app</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/CurrenSwap">CurrenSwap</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/payjoy">payjoy</a> — <a href="https://payjoy.vercel.app">payjoy.vercel.app</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/IndusCom">IndusCom</a> — <a href="https://indus-com-two.vercel.app">indus-com-two.vercel.app</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/Crysto">Crysto</a> — <a href="https://crysto-pi.vercel.app">crysto-pi.vercel.app</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/social-media-hub">social-media-hub</a> — <a href="https://social-media-hub-three.vercel.app/">social-media-hub-three.vercel.app</a></li>
+            <li><a href="https://github.com/sunilkbishnoi/TVA-Tool">TVA-Tool</a> — <a href="https://tva-tool.vercel.app">tva-tool.vercel.app</a></li>
+          </ul>
+          <p><strong>SIEM &amp; Defense</strong> — Splunk, Wazuh, EDR, Snort, pfSense</p>
+          <p><strong>Offensive &amp; VAPT</strong> — Burp Suite, Nmap, Metasploit, OWASP ZAP, Nessus, OpenVAS, Kali Linux</p>
+          <p><strong>Scripting &amp; Dev</strong> — Python, Bash, TypeScript, Linux CLI, Git, Docker</p>
+          <p><strong>Network &amp; Forensics</strong> — Wireshark, Autopsy, Volatility, Maltego, Aircrack-ng, Hydra, John the Ripper</p>
+          <p><strong>Also in the lab</strong> — TryHackMe, Hack The Box Academy, Linux fundamentals, web VAPT walkthroughs with Burp Suite, OWASP ZAP, and DVWA.</p>
+        </details>
+
+        <details class="glass">
+          <summary>Articles &amp; Writing</summary>
+          <p>LinkedIn writing:</p>
+          <ul>
+            <li><em>Hands-on Networking &amp; Cybersecurity Lab (Kali, Mint &amp; Windows)</em> · Apr 2026</li>
+            <li><em>Complete Firefox Privacy Setup</em> · Nov 2025</li>
+            <li><em>Memory Nav AI Glasses</em> · Nov 2025</li>
+          </ul>
+        </details>
+
+        <div class="glass card">
+          <img class="full" src="./assets/connect.svg" alt="Less noise, more signal. Open to security engineering, SOC, and cloud security collaborations. Connect on portfolio, resume, LinkedIn, X, TryHackMe, GitHub, and email." />
+        </div>
+      </section>
+
+      <footer>
+        <div class="links">
+          <a href="https://sunilbishnoi.in">Portfolio</a>
+          <a href="https://resume.sunilbishnoi.in/">Resume</a>
+          <a href="https://www.linkedin.com/in/sunilkumarbishnoi">LinkedIn</a>
+          <a href="https://tryhackme.com/p/sunilbishnoi">TryHackMe</a>
+          <a href="https://x.com/_sunilbishnoi_">X @_sunilbishnoi_</a>
+          <a href="https://github.com/sunilkbishnoi">GitHub</a>
+          <a href="mailto:contact@sunilbishnoi.in">Email</a>
+        </div>
+        <p>Less noise, more signal. · Sunil Kumar Bishnoi · Vadodara, Gujarat, India</p>
+      </footer>
+    </main>
+  </body>
+</html>
